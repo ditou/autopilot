@@ -361,11 +361,26 @@
   .vs .si li::before { content: '✓'; color: var(--lima); }
 
   /* rubros */
-  .rub { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .rub div { border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
+  .rub { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .rub > div, .integraciones > div { background: var(--bg); border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
+  .rub > div { display: flex; flex-direction: column; }
   .rub h3 { font-size: 1.25rem; margin-bottom: 12px; }
   .rub ul { list-style: none; display: grid; gap: 8px; color: var(--ink2); font-size: .95rem; }
-  .rub li::before { content: '→ '; color: var(--verde); font-weight: 700; }
+  .rub li { display: flex; gap: 8px; }
+  .rub li::before { content: '→'; color: var(--verde); font-weight: 700; }
+  .rub-conecta { color: var(--gray); font-size: .85rem; margin: auto 0 14px; padding-top: 16px; }
+  .rub a { align-self: flex-start; font-weight: 700; font-size: .9rem; color: var(--lima-ink); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* integraciones */
+  .integraciones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .integracion-icono { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 14px; border-radius: 50%; background: var(--lima2); color: var(--lima-ink); font-size: .8rem; font-weight: 700; }
+  .integraciones h3, .integracion-medida h3 { font-size: 1.25rem; margin-bottom: 8px; }
+  .integraciones p { color: var(--ink2); }
+  .integraciones-proximas { margin-top: 32px; }
+  .integraciones-proximas h3 { font-size: 1rem; margin-bottom: 10px; }
+  .integraciones-proximas ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+  .integraciones-proximas li { border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; color: var(--ink2); font-size: .9rem; }
+  .integracion-medida { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; margin-top: 32px; padding: 24px; border-radius: 22px; background: var(--ink); color: var(--bg); }
 
   /* obras */
   .obras { background: var(--ink); color: #fff; border-radius: 28px; padding: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
@@ -423,10 +438,16 @@
   .foot-cols { display: flex; flex-wrap: wrap; gap: 48px; }
   .foot a:hover { color: var(--ink); }
 
+  @media (min-width: 981px) and (max-width: 1200px) {
+    .nav-in { gap: 12px; }
+    .nav-links { gap: 12px; margin-left: 0; font-size: .86rem; white-space: nowrap; }
+    .nav-r a { white-space: nowrap; }
+  }
   @media (max-width: 980px) {
     .hero-grid, .obras, .contact, .who { grid-template-columns: 1fr; }
     .stats { grid-template-columns: 1fr 1fr; }
-    .pasos, .acc, .rub, .planes, .vs { grid-template-columns: 1fr; }
+    .pasos, .acc, .planes, .vs { grid-template-columns: 1fr; }
+    .rub, .integraciones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .plan.dest { transform: none; }
     .app { grid-template-columns: 1fr; } .app .rail, .app .lst-c, .app .side { display: none; }
     .nav-links { display: none; }
@@ -435,6 +456,7 @@
     section { padding: 72px 0; }
     .who img { max-width: 260px; }
   }
+  @media (max-width: 620px) { .rub, .integraciones { grid-template-columns: 1fr; } }
   @media (max-width: 520px) { .iphone { transform: scale(.92); transform-origin: top center; margin-bottom: -50px; } form .row { grid-template-columns: 1fr; } .nav-r .btn-ghost { display: none; } }
   @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } .m, .flot { transition: none; } .tip i { animation: none; } }
   #ap-btn, #ap-panel, #ap-tooltip {
@@ -726,16 +748,16 @@
   <div class="legal-top"><div class="wrap"><a href="mailto:fernando@autopilot.com.ar?subject=Arrepentimiento%20de%20contratacion">Botón de arrepentimiento</a> · <a href="mailto:fernando@autopilot.com.ar?subject=Solicitud%20de%20baja%20de%20servicio">Botón de baja de servicio</a></div></div>
     <nav><div class="wrap nav-in">
     <a class="logo" href="/">Autopilot<span>.</span></a>
-    <ul class="nav-links"><li><a href="#como">Cómo funciona</a></li><li><a href="#rubros">Rubros</a></li><li><a href="/obras/">Obras</a></li><li><a href="#precios">Precios</a></li><li><a href="#preguntas">Preguntas</a></li></ul>
+    <ul class="nav-links"><li><a href="#como">Cómo funciona</a></li><li><a href="#rubros">Rubros</a></li><li><a href="#integraciones">Integraciones</a></li><li><a href="/obras/">Obras</a></li><li><a href="#precios">Precios</a></li><li><a href="#preguntas">Preguntas</a></li></ul>
     <div class="nav-r"><a class="btn btn-ghost btn-sm" href="https://app.autopilot.com.ar/">Ingresar</a><a class="btn btn-main btn-sm" href="https://app.autopilot.com.ar/registro.html?utm_source=web">Probalo 7 días gratis</a></div>
   </div></nav>
 
   <main>
     <header class="hero"><div class="wrap hero-grid">
       <div>
-        <span class="pill"><i></i>Agentes de IA para WhatsApp</span>
+        <span class="pill"><i></i>Agentes de IA para tu negocio</span>
         <h1>Este mensaje vale $26.400. <mark>Y nadie lo contestó.</mark></h1>
-        <p class="sub">Un agente en el WhatsApp de tu negocio contesta con tus precios, arma el pedido, lo cobra y lo deja cargado. A tu equipo le llega sólo lo que necesita una persona.</p>
+        <p class="sub">Un agente en el WhatsApp de tu negocio contesta con tus precios, arma el pedido, lo cobra y lo deja cargado. A tu equipo le llega sólo lo que necesita una persona. El agente empieza por WhatsApp y se conecta con tu agenda, tus cobros y tus planillas.</p>
         <div class="ctas"><a class="btn btn-main" href="https://app.autopilot.com.ar/registro.html?utm_source=web">Crear mi agente <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-ghost" href="#como">Ver cómo funciona</a></div>
         <div class="checks"><span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>7 días gratis</span><span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sin permanencia</span><span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Desde USD 69 por mes</span></div>
         <div class="try"><small>PROBALO AHORA · 7 DÍAS GRATIS</small>
@@ -784,7 +806,7 @@
       </div>
     </div></section>
 
-    <section><div class="wrap">
+    <section class="gris"><div class="wrap">
       <div class="head reveal"><span class="pill">Desde tu lado</span><h2>Ves cada charla, cada pedido y cada cobro.</h2><p>Un panel simple: qué se vendió, qué falta cobrar y qué charlas necesitan a una persona.</p></div>
       <div class="app reveal" aria-label="Ejemplo del panel de Autopilot">
         <div class="rail"><b>A</b><i class="on"></i><i></i><i></i><i></i></div>
@@ -810,6 +832,60 @@
         </div>
       </div>
       <p class="cap">Panel de Autopilot con datos de ejemplo.</p>
+    </div></section>
+
+    <section id="rubros"><div class="wrap">
+      <div class="head reveal"><span class="pill">Rubros</span><h2>Lo que el agente puede hacer <mark>en tu rubro</mark>.</h2></div>
+      <div class="rub">
+        <div class="reveal">
+          <h3>Gastronomía</h3>
+          <ul><li>Toma pedidos con tu carta y avisa a cocina.</li><li>Reserva mesas según la cantidad de personas.</li><li>Cobra la seña o el pedido por link.</li></ul>
+          <p class="rub-conecta"><strong>Se conecta con:</strong> Mercado Pago</p>
+          <a href="https://app.autopilot.com.ar/registro.html?utm_source=web&amp;rubro=gastronomia" aria-label="Probalo con tu rubro: Gastronomía">Probalo con tu rubro →</a>
+        </div>
+        <div class="reveal">
+          <h3>Comercio y distribuidoras</h3>
+          <ul><li>Consulta stock y precios en tu lista o sistema.</li><li>Distingue entre minoristas y mayoristas.</li><li>Cobra el pedido por link y pide una reseña.</li></ul>
+          <p class="rub-conecta"><strong>Se conecta con:</strong> Mercado Pago, Google Sheets y Google Reseñas</p>
+          <a href="https://app.autopilot.com.ar/registro.html?utm_source=web&amp;rubro=comercio" aria-label="Probalo con tu rubro: Comercio y distribuidoras">Probalo con tu rubro →</a>
+        </div>
+        <div class="reveal">
+          <h3>Belleza</h3>
+          <ul><li>Agenda turnos para peluquería, barbería o estética.</li><li>Manda un recordatorio antes del turno.</li><li>Pide una reseña en Google después del servicio.</li></ul>
+          <p class="rub-conecta"><strong>Se conecta con:</strong> Google Calendar y Google Reseñas</p>
+          <a href="https://app.autopilot.com.ar/registro.html?utm_source=web&amp;rubro=belleza" aria-label="Probalo con tu rubro: Belleza">Probalo con tu rubro →</a>
+        </div>
+        <div class="reveal">
+          <h3>Salud</h3>
+          <ul><li>Agenda turnos para tu consultorio.</li><li>Manda un recordatorio a cada paciente.</li><li>Te manda el resumen del día por WhatsApp.</li></ul>
+          <p class="rub-conecta"><strong>Se conecta con:</strong> Google Calendar</p>
+          <a href="https://app.autopilot.com.ar/registro.html?utm_source=web&amp;rubro=salud" aria-label="Probalo con tu rubro: Salud">Probalo con tu rubro →</a>
+        </div>
+        <div class="reveal">
+          <h3>Inmobiliaria</h3>
+          <ul><li>Coordina visitas a las propiedades.</li><li>Filtra a los interesados según lo que buscan.</li><li>Te manda un resumen de los interesados del día.</li></ul>
+          <p class="rub-conecta"><strong>Se conecta con:</strong> Google Calendar</p>
+          <a href="https://app.autopilot.com.ar/registro.html?utm_source=web&amp;rubro=inmobiliaria" aria-label="Probalo con tu rubro: Inmobiliaria">Probalo con tu rubro →</a>
+        </div>
+        <div class="reveal">
+          <h3>Oficios y servicios técnicos</h3>
+          <ul><li>Agenda visitas técnicas.</li><li>Pide la dirección, qué pasó y fotos del problema.</li><li>Pide una reseña cuando termina el trabajo.</li></ul>
+          <p class="rub-conecta"><strong>Se conecta con:</strong> Google Calendar y Google Reseñas</p>
+          <a href="https://app.autopilot.com.ar/registro.html?utm_source=web&amp;rubro=oficios" aria-label="Probalo con tu rubro: Oficios y servicios técnicos">Probalo con tu rubro →</a>
+        </div>
+        <div class="reveal">
+          <h3>Educación</h3>
+          <ul><li>Informa qué cursos ofrecés y cuánto salen.</li><li>Completa la ficha de inscripción y se la pasa a tu equipo.</li><li>Te manda un resumen de las inscripciones.</li></ul>
+          <p class="rub-conecta"><strong>Se conecta con:</strong> Google Sheets</p>
+          <a href="https://app.autopilot.com.ar/registro.html?utm_source=web&amp;rubro=educacion" aria-label="Probalo con tu rubro: Educación">Probalo con tu rubro →</a>
+        </div>
+        <div class="reveal">
+          <h3>Profesionales</h3>
+          <ul><li>Agenda reuniones para estudios contables y jurídicos.</li><li>Cobra la primera consulta por adelantado.</li><li>Reúne los datos del caso y se los pasa al equipo.</li></ul>
+          <p class="rub-conecta"><strong>Se conecta con:</strong> Google Calendar y Mercado Pago</p>
+          <a href="https://app.autopilot.com.ar/registro.html?utm_source=web&amp;rubro=profesionales" aria-label="Probalo con tu rubro: Profesionales">Probalo con tu rubro →</a>
+        </div>
+      </div>
     </div></section>
 
     <section id="como" class="gris"><div class="wrap">
@@ -838,12 +914,54 @@
       </div>
     </div></section>
 
-    <section id="rubros" class="gris"><div class="wrap">
-      <div class="head reveal"><span class="pill">Rubros</span><h2>Hecho para negocios que viven en WhatsApp.</h2></div>
-      <div class="rub">
-        <div class="reveal" style="background:#fff"><h3>Comida y delivery</h3><ul><li>Toma el pedido con tu carta</li><li>Cobra con Mercado Pago o efectivo</li><li>Avisa a cocina y al delivery</li></ul></div>
-        <div class="reveal" style="background:#fff"><h3>Estética y peluquería</h3><ul><li>Contesta precios y servicios</li><li>Toma los datos de la clienta</li><li>Le pasa la consulta armada a quien coordina</li></ul></div>
-        <div class="reveal" style="background:#fff"><h3>Comercios y distribuidoras</h3><ul><li>Stock y precio de tu sistema</li><li>Separa minorista de mayorista</li><li>El vendedor recibe sólo lo bueno</li></ul></div>
+    <section id="integraciones" class="gris"><div class="wrap">
+      <div class="head reveal">
+        <span class="pill">Integraciones</span>
+        <h2>Funciona con lo que <mark>ya usás</mark>.</h2>
+        <p>La charla empieza en WhatsApp. El agente hace el resto con tus herramientas.</p>
+      </div>
+      <div class="integraciones">
+        <div class="reveal">
+          <span class="integracion-icono" aria-hidden="true">WA</span>
+          <h3>WhatsApp</h3>
+          <p>Atiende tu número de siempre, 24 h.</p>
+        </div>
+        <div class="reveal">
+          <span class="integracion-icono" aria-hidden="true">GC</span>
+          <h3>Google Calendar</h3>
+          <p>Da turnos sin pisar tu agenda.</p>
+        </div>
+        <div class="reveal">
+          <span class="integracion-icono" aria-hidden="true">MP</span>
+          <h3>Mercado Pago</h3>
+          <p>Cobra la seña o el pedido por link.</p>
+        </div>
+        <div class="reveal">
+          <span class="integracion-icono" aria-hidden="true">GR</span>
+          <h3>Google Reseñas</h3>
+          <p>Pide la reseña cuando el cliente quedó contento.</p>
+        </div>
+        <div class="reveal">
+          <span class="integracion-icono" aria-hidden="true">GS</span>
+          <h3>Google Sheets y webhooks</h3>
+          <p>Anota cada pedido o consulta en tu planilla o tu sistema.</p>
+        </div>
+        <div class="reveal">
+          <span class="integracion-icono" aria-hidden="true">NV</span>
+          <h3>Notas de voz</h3>
+          <p>Entiende audios y responde con voz.</p>
+        </div>
+      </div>
+      <div class="integraciones-proximas reveal">
+        <h3>Próximamente</h3>
+        <ul><li>Instagram</li><li>Llamadas con voz</li><li>Facturación ARCA</li><li>Tiendanube</li></ul>
+      </div>
+      <div class="integracion-medida reveal">
+        <div>
+          <h3>¿Usás otro sistema? Lo conectamos a medida.</h3>
+          <p>Podemos conectar tu ERP, tu sistema de gestión, tu planilla propia o tu API.</p>
+        </div>
+        <a class="btn btn-lima" href="#contacto">Contanos qué usás</a>
       </div>
     </div></section>
 
@@ -1060,6 +1178,7 @@
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var cur = 'piz', run = 0, pinned = false, timer = null, hover = false, paused = false, inView = false;
     var demoEl = document.getElementById('demo'), pauseBtn = document.getElementById('wpause');
+    if (!demoEl) return;
     demoEl.addEventListener('mouseenter', function () { hover = true; }); demoEl.addEventListener('mouseleave', function () { hover = false; });
     demoEl.addEventListener('focusin', function () { hover = true; }); demoEl.addEventListener('focusout', function () { hover = false; });
     pauseBtn.addEventListener('click', function () { paused = !paused; pauseBtn.setAttribute('aria-pressed', paused); pauseBtn.setAttribute('aria-label', paused ? 'Seguir el ejemplo' : 'Pausar el ejemplo'); if (paused) { clearTimeout(timer); run++; } else play(cur); });
