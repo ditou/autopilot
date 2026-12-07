@@ -53,7 +53,8 @@ function page(p) {
   <link rel="stylesheet" href="/assets/fonts.css" />
   <link rel="stylesheet" href="/assets/site.css?v=1119" />
 ${ld.map(o => `  <script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
-${p.styles ? `  <style>${p.styles}</style>\n` : ''}</head>
+${p.styles ? `  <style>${p.styles}</style>\n` : ''}<script src="/assets/pixel.js" defer></script>
+</head>
 <body>
   <nav>
     <div class="nav-inner">
@@ -242,7 +243,7 @@ const pages = [
         card('03', 'Reglas por sede', 'Horarios, estudios disponibles y condiciones de cada sede aplicados automáticamente.'),
         card('04', 'Nota lista para el agente', 'Cuando hace falta una persona, recibe la consulta resuelta en lo posible y con todo el contexto.'),
       ].join('')}</div>` },
-      { h2: 'Caso real: Laboratorio Biorossi', body: `<p>Biorossi es un laboratorio de análisis clínicos de zona sur del Gran Buenos Aires con varias sedes. Diseñamos el sistema completo detrás de su call center, integrado con GLYMS y Chatwoot, y hoy está en producción.</p><p><a class="btn-ghost" href="/casos/laboratorio-biorossi/">Ver el caso completo →</a></p>` },
+      { h2: 'Caso real: Laboratorio Biorossi', body: `<p>Biorossi es un laboratorio de análisis clínicos de zona sur del Gran Buenos Aires con varias sedes. Diseñamos el sistema completo detrás de su call center, integrado con GLYMS y Chatwoot, y hoy está en producción: atiende unas <strong>6.500 conversaciones y 36.000 mensajes por mes</strong>.</p><p><a class="btn-ghost" href="/casos/laboratorio-biorossi/">Ver el caso completo →</a></p>` },
       { h2: 'Por dónde empezar', body: `<p>No hace falta automatizar todo de una vez. Se puede arrancar por la lectura de órdenes, que suele ser donde más tiempo se va, y después sumar las reglas por sede y la derivación.</p><p>En el diagnóstico vemos cómo atienden hoy, qué sistema usan y qué conviene hacer primero.</p>` },
     ],
     faq: [
@@ -287,9 +288,14 @@ const pages = [
     desc: 'Cómo construimos el sistema detrás del call center de Laboratorio Biorossi: lectura de órdenes médicas con IA, cruce con GLYMS, reglas por sede y Chatwoot.',
     label: 'Caso real · En producción',
     h1: 'Laboratorio Biorossi: el sistema detrás del call center',
-    lead: 'Biorossi es un laboratorio de análisis clínicos de zona sur del Gran Buenos Aires con varias sedes. Diseñamos y operamos el sistema que atiende a sus pacientes, lee las órdenes médicas y deja cada consulta lista para el equipo.',
+    lead: 'Biorossi es un laboratorio de análisis clínicos de zona sur del Gran Buenos Aires con varias sedes. Diseñamos y operamos el sistema que atiende a sus pacientes, lee las órdenes médicas y deja cada consulta lista para el equipo: unas 6.500 conversaciones y 36.000 mensajes por mes.',
     schema: { '@context': 'https://schema.org', '@type': 'Article', headline: 'Laboratorio Biorossi: el sistema detrás del call center', inLanguage: 'es-AR', author: { '@type': 'Person', name: 'Fernando Alonso', url: 'https://www.linkedin.com/in/fernando-alonso-75b9a086/' }, publisher: { '@type': 'Organization', name: 'Autopilot', logo: { '@type': 'ImageObject', url: SITE + '/logo.png' } }, image: SITE + '/og-image.png', datePublished: '2026-10-24', about: { '@type': 'MedicalBusiness', name: 'Laboratorio Biorossi', url: 'https://biorossi.com.ar/' } },
     sections: [
+      { h2: 'En números', body: `<div class="grid">${[
+        card('Por mes', '6.500 conversaciones', 'Pacientes que escriben para consultar, sacar turno o mandar su orden.'),
+        card('Por mes', '36.000 mensajes', 'Leídos, respondidos o derivados con contexto a la persona correcta.'),
+        card('Integración', 'GLYMS + Chatwoot', 'El sistema del laboratorio y la bandeja del equipo, conectados.'),
+      ].join('')}</div>` },
       { h2: 'El desafío', body: `<p>Los pacientes escriben por el canal que usan y mandan la foto de su orden. Cada estudio de esa orden hay que identificarlo y encontrar su código en GLYMS, el sistema de gestión del laboratorio. Además, cada sede tiene su configuración, y las consultas cambian según sea obra social, particular o domicilio.</p><p>Todo eso pasaba por el call center.</p>` },
       { h2: 'Lo que construimos', body: list([
         '<strong>Lectura de órdenes con IA.</strong> El sistema lee la orden e identifica cada estudio pedido.',
