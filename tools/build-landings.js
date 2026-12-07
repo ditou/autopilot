@@ -13,7 +13,19 @@ const headDe = (p, title, desc) => H.head
   .replace(/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${SITE + p}"`)
   .replace(/(<meta property="og:url" content=")[^"]*/, '$1' + SITE + p)
   .replace(/(<meta property="og:title" content=")[^"]*/, '$1' + title)
+  .replace(/(<meta name="twitter:title" content=")[^"]*/, '$1' + title)
+  .replace(/(<meta (?:property="og:description"|name="twitter:description") content=")[^"]*/g, '$1' + desc)
+  .replace(/(<meta charset[^>]*>\s*<meta name="viewport"[^>]*>\s*)<meta charset[^>]*>\s*<meta name="viewport"[^>]*>\s*/i, '$1')
   .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+// JSON-LD por página: página, servicio, migas y las preguntas visibles (las junta faq()).
+let FAQS = [];
+const nombre = t => t.split(' · ').pop().split(' | ')[0];
+const ldDe = (p, title, desc) => '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+  { '@type': 'WebPage', '@id': SITE + p + '#page', url: SITE + p, name: title, description: desc, inLanguage: 'es-AR', about: { '@id': SITE + '/#org' } },
+  { '@type': 'Service', name: nombre(title), description: desc, provider: { '@id': SITE + '/#org' }, areaServed: 'AR', url: SITE + p },
+  { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: nombre(title), item: SITE + p }] },
+  ...(FAQS.length ? [{ '@type': 'FAQPage', mainEntity: FAQS.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) }] : []),
+] }, null, 1) + '</script>\n';
 const CSS_EXTRA = `<style>
   .dolor { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .dolor div { border: 1px solid var(--line); border-radius: 22px; padding: 26px; background: #fff; }
@@ -58,9 +70,10 @@ const CSS_EXTRA = `<style>
   }
 </style>`;
 const reveal = `<script>(function(){var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12}):null;document.querySelectorAll('.reveal').forEach(function(el){io?io.observe(el):el.classList.add('in');});})();</script>`;
-const faq = items => `<div class="faq">${items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
+const faq = items => { FAQS = FAQS.concat(items); return `<div class="faq">${items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`; };
 const FOOTER = H.FOOTER;
-const pagina = ({ p, title, desc, cuerpo, sticky, scripts }) => `${headDe(p, title, desc)}${H.CSS}${CSS_EXTRA}
+const pagina = o => { const ld = ldDe(o.p, o.title, o.desc); FAQS = []; return paginaHtml({ ...o, ld }); };
+const paginaHtml = ({ p, title, desc, cuerpo, sticky, scripts, ld }) => `${headDe(p, title, desc)}${ld}${H.CSS}${CSS_EXTRA}
 <script src="/assets/pixel.js" defer></script>
 </head>
 <body id="top">
