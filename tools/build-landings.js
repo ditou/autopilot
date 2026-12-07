@@ -59,14 +59,16 @@ const CSS_EXTRA = `<style>
 </style>`;
 const reveal = `<script>(function(){var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12}):null;document.querySelectorAll('.reveal').forEach(function(el){io?io.observe(el):el.classList.add('in');});})();</script>`;
 const faq = items => `<div class="faq">${items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
+const FOOTER = H.FOOTER.replace('<li><a href="/guias/">Guías</a></li>', '');
 const pagina = ({ p, title, desc, cuerpo, sticky, scripts }) => `${headDe(p, title, desc)}${H.CSS}${CSS_EXTRA}
+<script src="/assets/pixel.js" defer></script>
 </head>
 <body id="top">
   ${H.NAV.replace(/href="#(\w+)"/g, 'href="/#$1"')}
   <main>
 ${cuerpo}
   </main>
-  ${H.FOOTER}
+  ${FOOTER}
   ${sticky}
   ${H.widgetHtml}
   ${reveal}
@@ -75,7 +77,7 @@ ${cuerpo}
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "fd53afc6c049408fbe246e5b3c0d1258"}'></script>
 </body>
 </html>
-`;
+`.replace(/\r\n/g, '\n');
 
 // =====================================================================================
 // /agente-whatsapp/
