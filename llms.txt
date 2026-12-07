@@ -1,0 +1,35 @@
+# Autopilot
+
+> Autopilot (autopilot.com.ar) arma agentes de IA y automatizaciones para empresas y negocios de Argentina: un agente en el WhatsApp del negocio que contesta con precios reales, toma y cobra pedidos (Mercado Pago) y avisa al equipo; lectura de documentos con IA (facturas, órdenes médicas, formularios) e integración de sistemas (ERP, CRM, planillas). Con base en Buenos Aires. Fundador: Fernando Alonso. Contacto: hola@autopilot.com.ar · WhatsApp +54 9 11 5767-6283.
+
+Datos clave:
+- Planes del agente de WhatsApp: Inicial USD 69, Negocio USD 149 y Pro USD 399 por mes, sin permanencia, 7 días de prueba gratis. Pago anual con 2 meses gratis. La integración con el sistema del cliente se cotiza aparte.
+- Arranque: piloto acompañado de 2 semanas.
+- Caso real: el sistema de atención del call center de un laboratorio de análisis clínicos (Laboratorio Biorossi), con lectura de órdenes médicas con IA, cruce con su sistema, reglas por sede y derivación a personas; atiende unas 6.500 conversaciones y 36.000 mensajes por mes.
+- Si el agente no entiende algo, pasa la charla a una persona del equipo con el pedido ya armado; no inventa precios.
+
+## Producto
+- [Agente de WhatsApp](https://autopilot.com.ar/agente-whatsapp/): contesta, arma el pedido, lo cobra y lo deja cargado.
+- [Precios](https://autopilot.com.ar/precios/): planes y qué incluye cada uno.
+- [Obras y rentabilidad](https://autopilot.com.ar/obras/): presupuesto, cobros, gastos y ganancia real por obra, para talleres y contratistas.
+
+## Servicios a medida
+- [Automatización de WhatsApp](https://autopilot.com.ar/servicios/automatizacion-whatsapp/): WhatsApp, mail y web conectados a la operación.
+- [Lectura de documentos con IA](https://autopilot.com.ar/servicios/lectura-de-documentos-con-ia/): facturas, órdenes y formularios validados y cargados solos.
+- [Integración de sistemas](https://autopilot.com.ar/servicios/integracion-de-sistemas/): ERP, CRM, planillas y sistemas propios.
+
+## Rubros y casos
+- [Laboratorios](https://autopilot.com.ar/rubros/laboratorios/): lectura de órdenes médicas, cruce con códigos, reglas por sede.
+- [Distribuidoras](https://autopilot.com.ar/rubros/distribuidoras/): facturas de proveedores al ERP, pedidos por WhatsApp con stock real, cobranzas.
+- [Caso Laboratorio Biorossi](https://autopilot.com.ar/casos/laboratorio-biorossi/)
+
+## Guías
+- [Cuánto cuesta un bot de WhatsApp en Argentina](https://autopilot.com.ar/guias/cuanto-cuesta-un-bot-de-whatsapp/)
+- [WhatsApp Business o agente con IA](https://autopilot.com.ar/guias/whatsapp-business-o-agente-con-ia/)
+- [Cómo tomar pedidos por WhatsApp](https://autopilot.com.ar/guias/tomar-pedidos-por-whatsapp/)
+- [Rentabilidad por obra](https://autopilot.com.ar/guias/rentabilidad-por-obra/)
+
+## Demos
+- [Lectura de facturas con IA](https://autopilot.com.ar/demo-facturas)
+- [Cobranzas por WhatsApp](https://autopilot.com.ar/demo-bot-cobranzas)
+- [Atención y calificación de prospectos](https://autopilot.com.ar/demo-bot-prospectos)
