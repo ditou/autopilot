@@ -331,6 +331,58 @@ const faq = [
   ['¿Hacen cosas a medida?', 'Sí. Lectura de documentos, integraciones entre sistemas y procesos internos. Contanos qué te come tiempo y te decimos si se puede automatizar.'],
 ];
 
+// ---------- rubros (portada) ----------
+// [slug del registro, nombre, 3 tareas, "Se conecta con"]
+const RUBROS = [
+  ['gastronomia', 'Gastronomía', ['Toma pedidos con tu carta y avisa a cocina.', 'Reserva mesas según la cantidad de personas.', 'Cobra la seña o el pedido por link.'], 'Mercado Pago'],
+  ['comercio', 'Comercio y distribuidoras', ['Consulta stock y precios en tu lista o sistema.', 'Distingue entre minoristas y mayoristas.', 'Cobra el pedido por link y pide una reseña.'], 'Mercado Pago, Google Sheets y Google Reseñas'],
+  ['belleza', 'Belleza', ['Agenda turnos para peluquería, barbería o estética.', 'Manda un recordatorio antes del turno.', 'Pide una reseña en Google después del servicio.'], 'Google Calendar y Google Reseñas'],
+  ['salud', 'Salud', ['Agenda turnos para tu consultorio.', 'Manda un recordatorio a cada paciente.', 'Te manda el resumen del día por WhatsApp.'], 'Google Calendar'],
+  ['inmobiliaria', 'Inmobiliaria', ['Coordina visitas a las propiedades.', 'Filtra a los interesados según lo que buscan.', 'Te manda un resumen de los interesados del día.'], 'Google Calendar'],
+  ['oficios', 'Oficios y servicios técnicos', ['Agenda visitas técnicas.', 'Pide la dirección, qué pasó y fotos del problema.', 'Pide una reseña cuando termina el trabajo.'], 'Google Calendar y Google Reseñas'],
+  ['educacion', 'Educación', ['Informa qué cursos ofrecés y cuánto salen.', 'Completa la ficha de inscripción y se la pasa a tu equipo.', 'Te manda un resumen de las inscripciones.'], 'Google Sheets'],
+  ['profesionales', 'Profesionales', ['Agenda reuniones para estudios contables y jurídicos.', 'Cobra la primera consulta por adelantado.', 'Reúne los datos del caso y se los pasa al equipo.'], 'Google Calendar y Mercado Pago'],
+];
+const rubroHtml = ([slug, nombre, tareas, conecta]) => `        <div class="reveal">
+          <h3>${nombre}</h3>
+          <ul>${tareas.map(t => `<li>${t}</li>`).join('')}</ul>
+          <p class="rub-conecta"><strong>Se conecta con:</strong> ${conecta}</p>
+          <a href="${ctaMain}&amp;rubro=${slug}" aria-label="Probalo con tu rubro: ${nombre}">Probalo con tu rubro →</a>
+        </div>`;
+const rubLink = (href, texto) => `<a href="${href}" style="font-weight:700;text-decoration:underline">${texto}</a>`;
+
+// ---------- integraciones (portada) ----------
+const INTEGRACIONES = [
+  ['WA', 'WhatsApp', 'Atiende tu número de siempre, 24 h.'],
+  ['GC', 'Google Calendar', 'Da turnos sin pisar tu agenda.'],
+  ['MP', 'Mercado Pago', 'Cobra la seña o el pedido por link.'],
+  ['GR', 'Google Reseñas', 'Pide la reseña cuando el cliente quedó contento.'],
+  ['GS', 'Google Sheets y webhooks', 'Anota cada pedido o consulta en tu planilla o tu sistema.'],
+  ['NV', 'Notas de voz', 'Entiende audios y responde con voz.'],
+];
+const PROXIMAS = ['Instagram', 'Llamadas con voz', 'Facturación ARCA', 'Tiendanube'];
+const integracionHtml = ([ico, nombre, texto]) => `        <div class="reveal">
+          <span class="integracion-icono" aria-hidden="true">${ico}</span>
+          <h3>${nombre}</h3>
+          <p>${texto}</p>
+        </div>`;
+
+// ---------- ajustes sólo de la portada ----------
+// base-oscura.html y las exportaciones CSS/NAV/FOOTER/head las usa también build-landings.js:
+// los cambios de la portada se aplican sobre copias (…_HOME) para no tocar las otras páginas.
+const reemplazar = (txt, de, a) => { if (!txt.includes(de)) throw new Error('no encuentro: ' + de.slice(0, 60)); return txt.replace(de, () => a); };
+const TITULO = /<title>([^<]*)<\/title>/.exec(head)[1];
+const DESCRIPCION = /<meta name="description" content="([^"]*)/.exec(head)[1];
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+const headHome = head
+  .replace(/[ \t]*<meta charset="UTF-8" \/>\r?\n[ \t]*<meta name="viewport"[^>]*\/>\r?\n/, '') // quedaba duplicado
+  .replace(/(<meta property="og:title" content=")[^"]*/, () => '<meta property="og:title" content="' + TITULO)
+  .replace(/(<meta name="twitter:title" content=")[^"]*/, () => '<meta name="twitter:title" content="' + TITULO)
+  .replace(/(<meta property="og:description" content=")[^"]*/, () => '<meta property="og:description" content="' + DESCRIPCION)
+  .replace(/(<meta name="twitter:description" content=")[^"]*/, () => '<meta name="twitter:description" content="' + DESCRIPCION)
+  .replace(/(<meta property="og:image:alt" content=")[^"]*/, () => '<meta property="og:image:alt" content="Autopilot: agente de WhatsApp con IA para negocios')
+  .replace(/<script type="application\/ld\+json">\s*\{\s*"@context": "https:\/\/schema.org",\s*"@type": "FAQPage"[\s\S]*?<\/script>/, () => '<script type="application/ld+json">' + JSON.stringify(faqLd, null, 1) + '</script>');
+
 const NAV = `  <nav><div class="wrap nav-in">
     <a class="logo" href="/">Autopilot<span>.</span></a>
     <ul class="nav-links"><li><a href="#como">Cómo funciona</a></li><li><a href="#rubros">Rubros</a></li><li><a href="/obras/">Obras</a></li><li><a href="#precios">Precios</a></li><li><a href="#preguntas">Preguntas</a></li></ul>
@@ -380,18 +432,57 @@ const PLAYER = esc => `    var S = ${JSON.stringify(esc)};
     }
     play(0);`;
 
-const html = `${head}${CSS}
+const NAV_HOME = reemplazar(NAV, '<li><a href="#rubros">Rubros</a></li>', '<li><a href="#rubros">Rubros</a></li><li><a href="#integraciones">Integraciones</a></li>');
+const FOOTER_HOME = reemplazar(FOOTER, '<li><a href="/servicios/integracion-de-sistemas/">Integraciones</a></li>', '<li><a href="/servicios/integracion-de-sistemas/">Integraciones</a></li><li><a href="/servicios/automatizacion-whatsapp/">WhatsApp a medida</a></li><li><a href="/rubros/laboratorios/">Laboratorios</a></li><li><a href="/rubros/distribuidoras/">Distribuidoras</a></li>');
+const CSS_HOME = [
+  ['.rub { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }', '.rub { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }'],
+  ['.rub div { border: 1px solid var(--line); border-radius: 22px; padding: 24px; }', [
+    '.rub > div, .integraciones > div { background: var(--bg); border: 1px solid var(--line); border-radius: 22px; padding: 24px; }',
+    '  .rub > div { display: flex; flex-direction: column; }'].join('\n')],
+  ["  .rub li::before { content: '→ '; color: var(--verde); font-weight: 700; }", [
+    '  .rub li { display: flex; gap: 8px; }',
+    "  .rub li::before { content: '→'; color: var(--verde); font-weight: 700; }",
+    '  .rub-conecta { color: var(--gray); font-size: .85rem; margin: auto 0 14px; padding-top: 16px; }',
+    '  .rub a { align-self: flex-start; font-weight: 700; font-size: .9rem; color: var(--lima-ink); text-decoration: underline; text-underline-offset: 3px; }',
+    '',
+    '  /* integraciones */',
+    '  .integraciones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }',
+    '  .integracion-icono { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 14px; border-radius: 50%; background: var(--lima2); color: var(--lima-ink); font-size: .8rem; font-weight: 700; }',
+    '  .integraciones h3, .integracion-medida h3 { font-size: 1.25rem; margin-bottom: 8px; }',
+    '  .integraciones p { color: var(--ink2); }',
+    '  .integraciones-proximas { margin-top: 32px; }',
+    '  .integraciones-proximas h3 { font-size: 1rem; margin-bottom: 10px; }',
+    '  .integraciones-proximas ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }',
+    '  .integraciones-proximas li { border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; color: var(--ink2); font-size: .9rem; }',
+    '  .integracion-medida { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; margin-top: 32px; padding: 24px; border-radius: 22px; background: var(--ink); color: var(--bg); }'].join('\n')],
+  ['  @media (max-width: 980px) {\n    .hero-grid', [
+    '  @media (min-width: 981px) and (max-width: 1200px) {',
+    '    .nav-in { gap: 12px; }',
+    '    .nav-links { gap: 12px; margin-left: 0; font-size: .86rem; white-space: nowrap; }',
+    '    .nav-r a { white-space: nowrap; }',
+    '  }',
+    '  @media (max-width: 980px) {',
+    '    .hero-grid'].join('\n')],
+  ['    .pasos, .acc, .rub, .planes, .vs { grid-template-columns: 1fr; }', [
+    '    .pasos, .acc, .planes, .vs { grid-template-columns: 1fr; }',
+    '    .rub, .integraciones { grid-template-columns: repeat(2, minmax(0, 1fr)); }'].join('\n')],
+  ['  @media (max-width: 520px) {', '  @media (max-width: 620px) { .rub, .integraciones { grid-template-columns: 1fr; } }\n  @media (max-width: 520px) {'],
+].reduce((css, [de, a]) => reemplazar(css, de, a), CSS);
+const widgetJsHome = reemplazar(widgetJs, "pauseBtn = document.getElementById('wpause');", "pauseBtn = document.getElementById('wpause');\n    if (!demoEl) return;");
+
+const html = `${headHome}${CSS_HOME}
+<script src="/assets/pixel.js" defer></script>
 </head>
 <body id="top">
   <div class="legal-top"><div class="wrap"><a href="mailto:fernando@autopilot.com.ar?subject=Arrepentimiento%20de%20contratacion">Botón de arrepentimiento</a> · <a href="mailto:fernando@autopilot.com.ar?subject=Solicitud%20de%20baja%20de%20servicio">Botón de baja de servicio</a></div></div>
-  ${NAV}
+  ${NAV_HOME}
 
   <main>
     <header class="hero"><div class="wrap hero-grid">
       <div>
-        <span class="pill"><i></i>Agentes de IA para WhatsApp</span>
+        <span class="pill"><i></i>Agentes de IA para tu negocio</span>
         <h1>Este mensaje vale $26.400. <mark>Y nadie lo contestó.</mark></h1>
-        <p class="sub">Un agente en el WhatsApp de tu negocio contesta con tus precios, arma el pedido, lo cobra y lo deja cargado. A tu equipo le llega sólo lo que necesita una persona.</p>
+        <p class="sub">Un agente en el WhatsApp de tu negocio contesta con tus precios, arma el pedido, lo cobra y lo deja cargado. A tu equipo le llega sólo lo que necesita una persona. El agente empieza por WhatsApp y se conecta con tu agenda, tus cobros y tus planillas.</p>
         <div class="ctas"><a class="btn btn-main" href="${ctaMain}">Crear mi agente ${flecha}</a><a class="btn btn-ghost" href="#como">Ver cómo funciona</a></div>
         <div class="checks"><span>${check}7 días gratis</span><span>${check}Sin permanencia</span><span>${check}Desde USD 69 por mes</span></div>
         <div class="try"><small>PROBALO AHORA · 7 DÍAS GRATIS</small>
@@ -429,7 +520,7 @@ const html = `${head}${CSS}
       </div>
     </div></section>
 
-    <section><div class="wrap">
+    <section class="gris"><div class="wrap">
       <div class="head reveal"><span class="pill">Desde tu lado</span><h2>Ves cada charla, cada pedido y cada cobro.</h2><p>Un panel simple: qué se vendió, qué falta cobrar y qué charlas necesitan a una persona.</p></div>
       <div class="app reveal" aria-label="Ejemplo del panel de Autopilot">
         <div class="rail"><b>A</b><i class="on"></i><i></i><i></i><i></i></div>
@@ -458,6 +549,14 @@ const html = `${head}${CSS}
       <p class="cap">Panel de Autopilot con datos de ejemplo.</p>
     </div></section>
 
+    <section id="rubros"><div class="wrap">
+      <div class="head reveal"><span class="pill">Rubros</span><h2>Lo que el agente puede hacer <mark>en tu rubro</mark>.</h2></div>
+      <div class="rub">
+${RUBROS.map(rubroHtml).join('\n')}
+      </div>
+      <p class="reveal" style="margin-top:24px;color:var(--ink2)">¿Empresa con volumen? Mirá cómo trabajamos con ${rubLink('/rubros/laboratorios/', 'laboratorios')} y ${rubLink('/rubros/distribuidoras/', 'distribuidoras')}, el ${rubLink('/casos/laboratorio-biorossi/', 'caso de un laboratorio')} y la ${rubLink('/servicios/automatizacion-whatsapp/', 'automatización de WhatsApp a medida')}.</p>
+    </div></section>
+
     <section id="como" class="gris"><div class="wrap">
       <div class="head reveal"><span class="pill">Simple de arrancar</span><h2>Nunca más pierdas un pedido <mark>por no contestar.</mark></h2><p>Lo dejamos andando con vos. No tenés que saber nada de tecnología.</p></div>
       <div class="pasos">
@@ -484,12 +583,25 @@ const html = `${head}${CSS}
       </div>
     </div></section>
 
-    <section id="rubros" class="gris"><div class="wrap">
-      <div class="head reveal"><span class="pill">Rubros</span><h2>Hecho para negocios que viven en WhatsApp.</h2></div>
-      <div class="rub">
-        <div class="reveal" style="background:#fff"><h3>Comida y delivery</h3><ul><li>Toma el pedido con tu carta</li><li>Cobra con Mercado Pago o efectivo</li><li>Avisa a cocina y al delivery</li></ul></div>
-        <div class="reveal" style="background:#fff"><h3>Estética y peluquería</h3><ul><li>Contesta precios y servicios</li><li>Toma los datos de la clienta</li><li>Le pasa la consulta armada a quien coordina</li></ul></div>
-        <div class="reveal" style="background:#fff"><h3>Comercios y distribuidoras</h3><ul><li>Stock y precio de tu sistema</li><li>Separa minorista de mayorista</li><li>El vendedor recibe sólo lo bueno</li></ul></div>
+    <section id="integraciones" class="gris"><div class="wrap">
+      <div class="head reveal">
+        <span class="pill">Integraciones</span>
+        <h2>Funciona con lo que <mark>ya usás</mark>.</h2>
+        <p>La charla empieza en WhatsApp. El agente hace el resto con tus herramientas.</p>
+      </div>
+      <div class="integraciones">
+${INTEGRACIONES.map(integracionHtml).join('\n')}
+      </div>
+      <div class="integraciones-proximas reveal">
+        <h3>Próximamente</h3>
+        <ul>${PROXIMAS.map(p => `<li>${p}</li>`).join('')}</ul>
+      </div>
+      <div class="integracion-medida reveal">
+        <div>
+          <h3>¿Usás otro sistema? Lo conectamos a medida.</h3>
+          <p>Podemos conectar tu ERP, tu sistema de gestión, tu planilla propia o tu API.</p>
+        </div>
+        <a class="btn btn-lima" href="#contacto">Contanos qué usás</a>
       </div>
     </div></section>
 
@@ -536,7 +648,7 @@ const html = `${head}${CSS}
     </div></section>
   </main>
 
-  ${FOOTER}
+  ${FOOTER_HOME}
   ${widgetHtml}
   <script>
   (function () {
@@ -545,10 +657,10 @@ const html = `${head}${CSS}
     ${PLAYER(ESC)}
   })();
   </script>
-  ${widgetJs}
+  ${widgetJsHome}
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "fd53afc6c049408fbe246e5b3c0d1258"}'></script>
 </body>
 </html>
 `;
-if (require.main === module) { fs.writeFileSync(path.join(ROOT, 'index.html'), html); console.log('home ok', html.length); }
+if (require.main === module) { const out = html.replace(/\r\n/g, '\n'); fs.writeFileSync(path.join(ROOT, 'index.html'), out); console.log('home ok', out.length); }
 module.exports = { CSS, NAV, FOOTER, STAGE, PLAYER, head, widgetHtml, widgetJs, check, flecha, waIco, WA };
