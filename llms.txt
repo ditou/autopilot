@@ -1,6 +1,6 @@
 # Autopilot
 
-> Autopilot (autopilot.com.ar) arma agentes de IA y automatizaciones para empresas y negocios de Argentina: un agente en el WhatsApp del negocio que contesta con precios reales, toma y cobra pedidos (Mercado Pago) y avisa al equipo; lectura de documentos con IA (facturas, órdenes médicas, formularios) e integración de sistemas (ERP, CRM, planillas). Con base en Buenos Aires. Fundador: Fernando Alonso. Contacto: hola@autopilot.com.ar · WhatsApp +54 9 11 5767-6283.
+> Autopilot (autopilot.com.ar) arma agentes de IA y automatizaciones para empresas y negocios de Argentina: un agente en el WhatsApp del negocio que contesta con precios reales, toma y cobra pedidos (Mercado Pago) y avisa al equipo; lectura de documentos con IA (facturas, órdenes médicas, formularios) e integración de sistemas (ERP, CRM, planillas). Con base en Buenos Aires. Fundador: [Fernando Alonso](https://autopilot.com.ar/fernando-alonso/), ingeniero en sistemas, 9 años como COO implementando ERP, CRM y tickets. Contacto: hola@autopilot.com.ar · WhatsApp +54 9 11 5767-6283.
 
 Datos clave:
 - Planes del agente de WhatsApp: Inicial USD 69, Negocio USD 149 y Pro USD 399 por mes, sin permanencia, 7 días de prueba gratis. Pago anual con 2 meses gratis. La integración con el sistema del cliente se cotiza aparte.

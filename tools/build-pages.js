@@ -121,7 +121,7 @@ ${p.waText ? `            <a class="btn" href="${waLink(p.waText)}" target="_bla
       <div class="footer-cols">
         <div><p>Servicios</p>${SERVICIOS.map(([h, n]) => `<a href="${h}">${n}</a>`).join('')}</div>
         <div><p>Rubros</p>${RUBROS.map(([h, n]) => `<a href="${h}">${n}</a>`).join('')}<a href="/casos/laboratorio-biorossi/">Caso Biorossi</a></div>
-        <div><p>Autopilot</p><a href="/guias/">Guías</a><a href="/#contacto">Contacto</a><a href="https://www.linkedin.com/in/fernando-alonso-75b9a086/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/autopilot.com.ar/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.tiktok.com/@autopilot.com.ar" target="_blank" rel="noopener noreferrer">TikTok</a></div>
+        <div><p>Autopilot</p><a href="/guias/">Guías</a><a href="/fernando-alonso/">Quién está atrás</a><a href="/#contacto">Contacto</a><a href="https://www.linkedin.com/in/fernando-alonso-75b9a086/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/autopilot.com.ar/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.tiktok.com/@autopilot.com.ar" target="_blank" rel="noopener noreferrer">TikTok</a></div>
       </div>
     </div>
   </footer>
@@ -323,6 +323,34 @@ const pages = [
     faq: null,
     ctaTitle: 'Contanos cómo atiende hoy tu equipo',
   },
+  {
+    path: '/fernando-alonso/', short: 'Fernando Alonso', crumb: null, ogType: 'profile',
+    title: 'Fernando Alonso, fundador de Autopilot | Autopilot',
+    desc: 'Nueve años como COO ordenando una empresa desde adentro: de 30 a 90 instalaciones por mes. Hoy armo agentes de IA para que tu empresa haga lo mismo.',
+    label: 'Quién está atrás',
+    h1: 'Fernando Alonso: ordené una empresa desde adentro antes de automatizar la tuya',
+    lead: 'Durante nueve años fui el que tenía que responder por qué un pedido se demoró, por qué un dato estaba cargado dos veces o por qué un cliente esperó dos semanas al técnico. Hoy armo los sistemas que hacen ese trabajo solos, para que en tu empresa esas preguntas no aparezcan.',
+    schema: { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Person', '@id': SITE + '/fernando-alonso/#fernando', name: 'Fernando Alonso', jobTitle: 'Ingeniero en Sistemas, fundador de Autopilot', image: SITE + '/assets/fernando-alonso.webp', url: SITE + '/fernando-alonso/', worksFor: { '@type': 'Organization', name: 'Autopilot', url: SITE + '/' }, hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'Ingeniero en Sistemas' }, knowsAbout: ['Automatización de procesos', 'Agentes de IA para WhatsApp', 'Lectura de documentos con IA', 'Integración de sistemas', 'Implementación de ERP y CRM', 'Operaciones'], address: { '@type': 'PostalAddress', addressLocality: 'Buenos Aires', addressCountry: 'AR' }, sameAs: ['https://www.linkedin.com/in/fernando-alonso-75b9a086/'] } },
+    sections: [
+      { h2: 'La operación, vista desde adentro', body: `<p>En 2016 entré como COO a Alert Seguridad Electrónica, una empresa de instalaciones y servicio técnico de Buenos Aires. Hacían 30 instalaciones por mes y querían crecer.</p><p>El freno casi nunca era la falta de gente. Era todo lo que pasaba entre que un cliente pedía algo y alguien lo resolvía: datos que se copiaban de una planilla a otra, pedidos que vivían en un chat, seguimientos que dependían de que alguien se acordara.</p><p>Así que antes de contratar, ordenamos. Rediseñamos los circuitos internos, implementamos un ERP (Bykom Admin), un CRM y un sistema de tickets sobre PowerApps y Office 365, y armamos tableros para decidir con números en lugar de intuición.</p>` },
+      { h2: 'Lo que cambió', body: `<div class="grid">${[
+        card('Instalaciones', 'De 30 a 90 por mes', 'La capacidad se triplicó ordenando procesos antes de sumar gente.'),
+        card('Servicio técnico', 'De 15 a 5 días', 'El tiempo de respuesta bajó con el sistema de tickets y el circuito nuevo.'),
+        card('Compras', '25 % menos', 'Armamos la función de compras desde cero y renegociamos con proveedores.'),
+        card('Equipo', 'De 16 a 25 personas', 'Con tres sistemas nuevos que todo el equipo usa todos los días.'),
+      ].join('')}</div>` },
+      { h2: 'Cuatro cosas que aprendí (y que hoy aplico en cada proyecto)', body: list([
+        '<strong>Un sistema que el equipo no usa no existe.</strong> Por eso cada implementación arranca con un piloto acompañado, mirando las conversaciones reales los primeros días.',
+        '<strong>Primero se ordena el proceso, después se automatiza.</strong> Automatizar un desorden sólo lo hace más rápido.',
+        '<strong>El dato se carga una sola vez.</strong> Si alguien lo está tipeando de nuevo, hay una integración que falta.',
+        '<strong>Lo raro lo resuelve una persona.</strong> El agente hace lo repetitivo y le pasa a tu equipo lo que necesita criterio, con todo el contexto.',
+      ]) },
+      { h2: 'Por qué Autopilot', body: `<p>Lo que en Alert llevó años de procesos y sistemas, hoy la IA lo vuelve posible para cualquier empresa: un agente que entiende lo que escribe la gente, lee una orden médica o una factura, consulta tu sistema y deja todo cargado.</p><p>Eso ya corre en producción. El <a href="/casos/laboratorio-biorossi/">sistema detrás del call center de un laboratorio</a> atiende unas 6.500 conversaciones y 36.000 mensajes por mes. Lo diseñé, lo puse en marcha y lo sigo mirando todos los días.</p><p>Cuando trabajás con Autopilot, hablás conmigo. No hay un vendedor en el medio ni un call center.</p>` },
+      { h2: 'Formación', body: `<p>Soy ingeniero en sistemas. Esa base técnica es la que me permite diseñar la arquitectura de cada proyecto y no sólo la estrategia: entiendo cómo hablan los sistemas entre sí y dónde se rompen.</p><p>Mi perfil completo está en <a href="https://www.linkedin.com/in/fernando-alonso-75b9a086/" target="_blank" rel="noopener">LinkedIn</a>.</p>` },
+    ],
+    faq: null,
+    ctaTitle: 'Contame qué se sigue haciendo a mano en tu empresa',
+  },
 ];
 
 const waLink = text => 'https://wa.me/5491157676283?text=' + encodeURIComponent(text);
@@ -365,7 +393,7 @@ pages.push(
 // Guías (tools/guias/*.js): una página por archivo + índice /guias/.
 const GUIAS_DIR = path.join(ROOT, 'tools/guias');
 const guias = fs.readdirSync(GUIAS_DIR).filter(f => f.endsWith('.js')).sort().map(f => require(path.join(GUIAS_DIR, f)));
-const author = { '@type': 'Person', name: 'Fernando Alonso', url: SITE + '/' };
+const author = { '@type': 'Person', name: 'Fernando Alonso', url: SITE + '/fernando-alonso/' };
 for (const g of guias) {
   const url = SITE + '/guias/' + g.slug + '/';
   pages.push({

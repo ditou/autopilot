@@ -631,7 +631,7 @@ ${INTEGRACIONES.map(integracionHtml).join('\n')}
     <section><div class="wrap who">
       <img class="reveal" src="/assets/fernando-alonso.webp" alt="Fernando Alonso, fundador de Autopilot" loading="lazy" width="300" height="375" />
       <div class="reveal"><span class="pill">Quién está atrás</span><h2 style="margin-top:14px">Hablás conmigo, no con un call center.</h2>
-        <p>Soy Fernando Alonso. Armo los agentes y los sistemas de Autopilot y acompaño cada piloto: lo configuramos juntos, lo miramos los primeros días y lo ajustamos hasta que ande solo.</p>
+        <p>Soy Fernando Alonso. Armo los agentes y los sistemas de Autopilot y acompaño cada piloto: lo configuramos juntos, lo miramos los primeros días y lo ajustamos hasta que ande solo. <a href="/fernando-alonso/" style="font-weight:700;text-decoration:underline">Más sobre mí</a>.</p>
         <p>Si tu caso necesita algo a medida (leer documentos, conectar sistemas, ordenar un proceso), también lo hacemos.</p>
         <div class="ctas"><a class="btn btn-ghost" href="${WA('Hola Fernando, quiero hablar de mi negocio.')}" target="_blank" rel="noopener">${waIco} Escribime</a></div></div>
     </div></section>
