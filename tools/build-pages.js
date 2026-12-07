@@ -245,6 +245,9 @@ const pages = [
       ].join('')}</div>` },
       { h2: 'Caso real: Laboratorio Biorossi', body: `<p>Biorossi es un laboratorio de análisis clínicos de zona sur del Gran Buenos Aires con varias sedes. Diseñamos el sistema completo detrás de su call center, integrado con GLYMS y Chatwoot, y hoy está en producción: atiende unas <strong>6.500 conversaciones y 36.000 mensajes por mes</strong>.</p><p><a class="btn-ghost" href="/casos/laboratorio-biorossi/">Ver el caso completo →</a></p>` },
       { h2: 'Por dónde empezar', body: `<p>No hace falta automatizar todo de una vez. Se puede arrancar por la lectura de órdenes, que suele ser donde más tiempo se va, y después sumar las reglas por sede y la derivación.</p><p>En el diagnóstico vemos cómo atienden hoy, qué sistema usan y qué conviene hacer primero.</p>` },
+      { h2: 'Guías para profundizar', body: list([
+        '<a href="/guias/lectura-de-ordenes-medicas-con-ia/">Lectura de órdenes médicas con IA: cómo funciona</a>',
+      ]) },
     ],
     faq: [
       ['¿Funciona con mi sistema de laboratorio?', 'En Biorossi está integrado con GLYMS. Si usás otro sistema, vemos en el diagnóstico cómo conectarlo.'],
@@ -275,6 +278,11 @@ const pages = [
         linkCard('/servicios/integracion-de-sistemas/', 'ERP, CRM y planillas conectados', 'El dato se carga una vez y llega a donde tiene que llegar.'),
       ].join('')}</div>` },
       { h2: 'Miralo funcionando', body: `<p>En la <a href="/demo-facturas">demo de lectura de facturas</a> ves cómo una factura en PDF pasa al ERP con validación. En la <a href="/demo-bot-cobranzas">demo de cobranzas</a>, cómo se hace el seguimiento de deuda.</p>` },
+      { h2: 'Guías para profundizar', body: list([
+        '<a href="/guias/pedidos-por-whatsapp-para-distribuidoras/">Cómo tomar pedidos mayoristas por WhatsApp</a>',
+        '<a href="/guias/cargar-facturas-de-proveedores-al-erp/">Cómo cargar facturas de proveedores al ERP con IA</a>',
+        '<a href="/guias/cobranzas-por-whatsapp/">Cómo automatizar la cobranza por WhatsApp</a>',
+      ]) },
     ],
     faq: [
       ['Uso un ERP chico o planillas, ¿sirve igual?', 'Sí. Hay un nivel puntual pensado para automatizar un solo proceso, y se integra con lo que ya usás.'],
