@@ -65,7 +65,7 @@ ${p.styles ? `  <style>${p.styles}</style>\n` : ''}<script src="/assets/pixel.js
         <li><a href="/servicios/automatizacion-whatsapp/">WhatsApp</a></li>
         <li><a href="/casos/laboratorio-biorossi/">Caso Biorossi</a></li>
       </ul>
-      <a class="nav-cta" href="/#contacto">Pedir diagnóstico</a>
+      <a class="nav-cta" href="${p.waText ? waLink(p.waText) : '/#contacto'}"${p.waText ? ' target="_blank" rel="noopener noreferrer"' : ''}>${p.waText ? 'Escribinos por WhatsApp' : 'Pedir diagnóstico'}</a>
     </div>
   </nav>
 
@@ -245,6 +245,7 @@ const pages = [
       ].join('')}</div>` },
       { h2: 'Caso real: Laboratorio Biorossi', body: `<p>Biorossi es un laboratorio de análisis clínicos de zona sur del Gran Buenos Aires con varias sedes. Diseñamos el sistema completo detrás de su call center, integrado con GLYMS y Chatwoot, y hoy está en producción: atiende unas <strong>6.500 conversaciones y 36.000 mensajes por mes</strong>.</p><p><a class="btn-ghost" href="/casos/laboratorio-biorossi/">Ver el caso completo →</a></p>` },
       { h2: 'Por dónde empezar', body: `<p>No hace falta automatizar todo de una vez. Se puede arrancar por la lectura de órdenes, que suele ser donde más tiempo se va, y después sumar las reglas por sede y la derivación.</p><p>En el diagnóstico vemos cómo atienden hoy, qué sistema usan y qué conviene hacer primero.</p>` },
+      { h2: 'Cuánto cuesta', body: `<p>El agente de WhatsApp arranca en <strong>USD 69 por mes</strong>, sin permanencia (<a href="/precios/">ver planes</a>). La integración con el sistema del laboratorio (GLYMS u otro) y la lectura de órdenes se cotizan aparte, según cuántas sedes y estudios tengas.</p>` },
       { h2: 'Guías para profundizar', body: list([
         '<a href="/guias/lectura-de-ordenes-medicas-con-ia/">Lectura de órdenes médicas con IA: cómo funciona</a>',
       ]) },
@@ -255,6 +256,7 @@ const pages = [
       ['¿Los pacientes tienen que instalar algo?', 'No. Escriben por el canal que ya usan, normalmente WhatsApp.'],
     ],
     ctaTitle: 'Contanos cómo atiende hoy tu laboratorio',
+    waText: 'Hola, tengo un laboratorio y quiero ver cómo automatizar WhatsApp y las órdenes médicas.', ctaLabel: 'Escribinos por WhatsApp',
   },
   {
     path: '/rubros/distribuidoras/', short: 'Distribuidoras', crumb: null,
