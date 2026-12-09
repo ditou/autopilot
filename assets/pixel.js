@@ -4,9 +4,9 @@
   var KEY = 'ap_cookies';
   var IS_GRACIAS = location.pathname === '/gracias/' || location.pathname === '/gracias';
   // Google Ads: completar con el ID (AW-XXXXXXXXXX) y las etiquetas de conversión. Vacío = no carga nada.
-  var ADS_ID = '';
-  var CONV_WHATSAPP = ''; // etiqueta de la conversión «Clic a WhatsApp»
-  var CONV_FORM = '';     // etiqueta de la conversión «Formulario enviado» (vista de /gracias/)
+  var ADS_ID = 'AW-18623801577';
+  var CONV_WHATSAPP = 'oDeHCOKE3cgdEOnRwrBF'; // etiqueta de la conversión «Clic a WhatsApp»
+  var CONV_FORM = 'oDeHCOKE3cgdEOnRwrBF';   // etiqueta de la conversión «Formulario enviado» (vista de /gracias/)
 
   function loadGtag() {
     if (!ADS_ID || window.gtag) return;
