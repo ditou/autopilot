@@ -7,6 +7,7 @@ module.exports = {
   h1: 'Cuánto cuesta un bot de WhatsApp para un negocio en Argentina en 2026',
   lead: 'Para una pyme argentina en 2026, poner a andar un bot o agente de WhatsApp cuesta desde 0 pesos si usás las respuestas rápidas de la app gratuita, entre 50 y 400 dólares por mes con un servicio listo para atender y cobrar, o varios miles de dólares si mandás a programar un desarrollo a medida.',
   date: '2026-11-19',
+  updated: '2026-12-09',
   sections: [
     {
       h2: '¿Cuánto cuesta un bot de WhatsApp hoy en Argentina?',
@@ -19,8 +20,15 @@ module.exports = {
       body: `<p>Cuando pedís presupuestos y ves diferencias tan grandes entre una propuesta y otra, casi siempre se explican por cinco factores técnicos y comerciales.</p>
 <h3>1. App gratuita de WhatsApp Business versus API oficial</h3>
 <p>La aplicación WhatsApp Business que instalás en el celular es gratis. Te deja configurar un saludo automático, un aviso de ausencia cuando cerrás y atajos para pegar respuestas frecuentes. El límite es que sigue dependiendo de que alguien agarre el teléfono, calcule el total y conteste. Para atender a veinte clientes al mismo tiempo de punta a punta, necesitás conectar tu número a un sistema externo o usar la API oficial.</p>
-<h3>2. Cargo por conversación de Meta</h3>
-<p>Si usás la conexión oficial de Meta (WhatsApp Business Platform), Meta cobra un cargo por conversación abierta dentro de una ventana de 24 horas. El valor exacto depende de quién inicia la charla (cambia si te escribe el cliente o si vos mandás una promoción o recordatorio) y del proveedor intermediario, porque algunos suman un margen propio a la tarifa oficial. Antes de contratar, conviene verificar el cuadro tarifario vigente de Meta para Argentina y preguntar cómo se liquida ese consumo.</p>
+<h3>2. Cargo por mensaje de Meta</h3>
+<p>Si usás la conexión oficial de Meta (WhatsApp Business Platform), desde julio de 2025 Meta cobra <strong>por mensaje de plantilla entregado</strong>, no por conversación. Las plantillas son los mensajes que vos iniciás: promociones, recordatorios, avisos de pedido. Contestarle a un cliente que te escribió, dentro de las 24 horas, no tiene cargo de Meta.</p>
+<div class="table-wrap"><table class="table"><thead><tr><th>Tipo de mensaje (Argentina)</th><th>Para qué se usa</th><th>Cargo aproximado de Meta</th></tr></thead><tbody>
+<tr><td>Respuesta a un cliente que escribió (24 h)</td><td>Consultas, pedidos, turnos</td><td>Sin cargo</td></tr>
+<tr><td>Utilidad</td><td>Recordatorio de turno, aviso de pedido, link de pago</td><td>Unos USD 0,03 por mensaje</td></tr>
+<tr><td>Autenticación</td><td>Códigos de verificación</td><td>Unos USD 0,03 por mensaje</td></tr>
+<tr><td>Marketing</td><td>Promociones y novedades</td><td>Unos USD 0,07 por mensaje</td></tr>
+</tbody></table></div>
+<p>Valores aproximados del tarifario de Meta para Argentina vigente desde el 1 de octubre de 2026 (actualizado en diciembre de 2026). Meta puede cambiarlos cada trimestre y algunos proveedores les suman un margen propio, así que conviene revisar el <a href="https://developers.facebook.com/docs/whatsapp/pricing" rel="nofollow noopener" target="_blank">cuadro oficial de Meta</a> y preguntar cómo te lo liquidan. Ejemplo: 300 recordatorios de turno por mes son unos USD 9 de Meta.</p>
 <h3>3. Plataformas de autoservicio con árbol de opciones</h3>
 <p>Son sistemas donde pagás una suscripción mensual y vos mismo armás el flujo arrastrando cajitas en una pantalla: "Marcá 1 para horarios, marcá 2 para ventas". Tienen una cuota base baja, pero el costo real está en tu tiempo y en las ventas que se caen. Si un cliente escribe "hola, necesito dos rollos de membrana y saber si entregan en Morón hoy", el bot de botones se traba porque no apretó ni 1 ni 2. Además, muchas cobran adicionales por cantidad de contactos o usuarios.</p>
 <h3>4. Agentes con inteligencia artificial frente a desarrollo a medida</h3>

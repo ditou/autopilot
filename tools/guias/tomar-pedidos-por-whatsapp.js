@@ -2,11 +2,12 @@ module.exports = {
   slug: 'tomar-pedidos-por-whatsapp',
   short: 'Cómo tomar pedidos por WhatsApp',
   title: 'Cómo tomar pedidos por WhatsApp sin errores | Autopilot',
-  desc: 'Guía práctica para tomar pedidos por WhatsApp en tu comercio o local gastronómico: cómo ordenar precios, mensajes, cobros y entregas sin perder ventas.',
+  desc: 'Guía práctica para tomar pedidos por WhatsApp en tu comercio sin que lleguen desordenados ni mezclados: ordená precios, mensajes, cobros y entregas.',
   label: 'Guía · WhatsApp',
   h1: 'Cómo tomar pedidos por WhatsApp sin perder mensajes ni plata',
   lead: 'Para tomar pedidos por WhatsApp sin perder ventas en hora pico necesitás tres cosas: una lista de precios clara que el cliente entienda rápido, un mensaje fijo para pedir dirección y pago, y confirmar cada cobro antes de mandar el pedido a cocina o depósito.',
   date: '2026-11-19',
+  updated: '2026-12-09',
   sections: [
     {
       h2: 'Cómo organizar WhatsApp para tomar pedidos desde hoy',
@@ -18,6 +19,18 @@ module.exports = {
 <li><strong>Etiquetas por estado:</strong> usá colores para separar qué chat falta cobrar, cuál está en preparación y cuál ya salió a reparto.</li>
 <li><strong>Registro fuera del chat:</strong> sea una planilla o una comanda impresa, ningún pedido confirmado queda solo en la conversación.</li>
 </ul>`
+    },
+    {
+      h2: 'Cuando los pedidos llegan mezclados y desordenados',
+      body: `<p>El problema rara vez es la cantidad de clientes sino cómo entra la información. En WhatsApp nadie manda el pedido completo de una vez: un cliente escribe cinco mensajes sueltos ("hola", "tenés empanadas?", "mandame 6 de carne", "ah sumame 2 de pollo", "estoy en Mitre 450"), otro te manda un audio largo desde el colectivo y otro cambia de idea a mitad de charla mientras vos ya estás contestando tres conversaciones más. Cuando entran varios clientes a la vez en hora pico, cada mensaje nuevo empuja los chats hacia arriba y terminás mezclando la dirección de uno con el pedido de otro.</p>
+<p>Para frenar ese desorden antes de que salga mal un reparto, aplicá cuatro pasos concretos:</p>
+<ul class="list">
+  <li><strong>Formato fijo de pedido:</strong> apenas el cliente quiere comprar, mandale una plantilla corta para que complete todo en un bloque (nombre, dirección con entrecalles, pedido exacto y cómo paga).</li>
+  <li><strong>Confirmar el pedido completo antes de prepararlo:</strong> aunque haya mandado diez mensajes sueltos o cambiado dos veces un gusto, pasale un único resumen en limpio con el total y esperá su confirmación antes de bajarlo a cocina o depósito.</li>
+  <li><strong>Etiquetas por estado en WhatsApp Business:</strong> separá por color qué chat está armando el pedido, cuál falta cobrar y cuál ya está en preparación para no abrir dos veces la misma charla ni saltear a nadie.</li>
+  <li><strong>Planilla o sistema fuera del chat:</strong> una vez confirmado, anotá el pedido en una planilla del día o sistema de comandas para que no quede enterrado entre mensajes nuevos.</li>
+</ul>
+<p>Cuando el volumen crece y ya no llegás a leer mensajes partidos ni a pasar en limpio cambios en hora pico, la salida es usar un <a href="/agente-whatsapp/">agente con IA para WhatsApp</a>: va leyendo lo que escribe cada cliente aunque lo mande en varios mensajes o lo corrija en el camino, junta todo en un pedido único con el total y lo deja cargado sin mezclarlo con el resto de los chats.</p>`
     },
     {
       h2: 'Los 5 problemas típicos cuando entran veinte mensajes juntos',
@@ -114,6 +127,10 @@ module.exports = {
     }
   ],
   faq: [
+    [
+      '¿Cómo tomar los pedidos de mis clientes por WhatsApp sin que me lleguen mezclados y desordenados?',
+      'Pedile al cliente un formato fijo con nombre, dirección, ítems y forma de pago, pasale el resumen completo antes de prepararlo y usá etiquetas por estado en WhatsApp Business junto con una planilla del día. Si en hora pico entran demasiados chats juntos, un agente con IA junta los mensajes sueltos en un pedido único y lo deja cargado.'
+    ],
     [
       '¿Tengo que cambiar el número de WhatsApp que ya conocen mis clientes?',
       'No. Seguís usando el mismo número que ya tenés en los imanes, folletos o redes del negocio, tanto si ordenás el canal con WhatsApp Business como si conectás un agente de Autopilot.'

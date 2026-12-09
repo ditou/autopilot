@@ -5,6 +5,7 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&
 const strip = s => s.replace(/<[^>]+>/g, '');
 
 const SERVICIOS = [
+  ['/turnos-por-whatsapp/', 'Turnos por WhatsApp'],
   ['/servicios/lectura-de-documentos-con-ia/', 'Lectura de documentos con IA'],
   ['/servicios/integracion-de-sistemas/', 'Integración de sistemas'],
   ['/servicios/automatizacion-whatsapp/', 'Automatización de WhatsApp'],
@@ -121,7 +122,7 @@ ${p.waText ? `            <a class="btn" href="${waLink(p.waText)}" target="_bla
       <div class="footer-cols">
         <div><p>Servicios</p>${SERVICIOS.map(([h, n]) => `<a href="${h}">${n}</a>`).join('')}</div>
         <div><p>Rubros</p>${RUBROS.map(([h, n]) => `<a href="${h}">${n}</a>`).join('')}<a href="/casos/laboratorio-biorossi/">Caso Biorossi</a></div>
-        <div><p>Autopilot</p><a href="/guias/">Guías</a><a href="/fernando-alonso/">Quién está atrás</a><a href="/#contacto">Contacto</a><a href="https://www.linkedin.com/in/fernando-alonso-75b9a086/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/autopilot.com.ar/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.tiktok.com/@autopilot.com.ar" target="_blank" rel="noopener noreferrer">TikTok</a></div>
+        <div><p>Autopilot</p><a href="/guias/">Guías</a><a href="/alternativas/">Alternativas</a><a href="/fernando-alonso/">Quién está atrás</a><a href="/#contacto">Contacto</a><a href="https://www.linkedin.com/in/fernando-alonso-75b9a086/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/autopilot.com.ar/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.tiktok.com/@autopilot.com.ar" target="_blank" rel="noopener noreferrer">TikTok</a></div>
       </div>
     </div>
   </footer>
@@ -220,6 +221,11 @@ const pages = [
         card('04', 'Derivación con contexto', 'Cuando la consulta la tiene que tomar alguien del equipo, le llega con la nota lista y a la persona que corresponde.'),
       ].join('')}</div>` },
       { h2: 'Cómo se ve', body: `<p>En el <a href="/casos/laboratorio-biorossi/">Laboratorio Biorossi</a> un orquestador sobre Chatwoot resuelve el flujo de cada paciente (consultas, obras sociales, particular, domicilio), aplica la configuración de cada sede y deriva con todo el contexto.</p><p>También podés probar la <a href="/demo-bot-cobranzas">demo de cobranzas</a> y la <a href="/demo-bot-prospectos">demo de captura de prospectos</a>.</p>` },
+      { h2: 'Turnos, pedidos y comparativas', body: list([
+        '<a href="/turnos-por-whatsapp/">Turnos por WhatsApp con seña y recordatorios</a>',
+        '<a href="/guias/tomar-pedidos-por-whatsapp/">Cómo tomar pedidos por WhatsApp</a>',
+        '<a href="/alternativas/">Autopilot frente a Cliengo, Botmaker, Treble y Wati</a>',
+      ]) },
     ],
     faq: [
       ['¿Necesito la API oficial de WhatsApp Business?', 'Para automatizar con volumen, sí. La licencia y el costo de los mensajes se cotizan aparte y te ayudamos a darla de alta.'],
@@ -244,6 +250,8 @@ const pages = [
         card('04', 'Nota lista para el agente', 'Cuando hace falta una persona, recibe la consulta resuelta en lo posible y con todo el contexto.'),
       ].join('')}</div>` },
       { h2: 'Caso real: Laboratorio Biorossi', body: `<p>Biorossi es un laboratorio de análisis clínicos de zona sur del Gran Buenos Aires con varias sedes. Diseñamos el sistema completo detrás de su call center, integrado con GLYMS y Chatwoot, y hoy está en producción: atiende unas <strong>6.500 conversaciones y 36.000 mensajes por mes</strong>.</p><p><a class="btn-ghost" href="/casos/laboratorio-biorossi/">Ver el caso completo →</a></p>` },
+      { h2: 'Resultados de análisis por WhatsApp', body: `<p>La pregunta que más se repite es "¿ya está mi resultado?". El agente la contesta solo: consulta el estado en tu sistema y, cuando el resultado está listo, manda el enlace seguro del portal del laboratorio. Los valores nunca viajan escritos en el chat.</p><p>Si el paciente necesita que alguien le explique algo, la conversación pasa a una persona del equipo.</p>` },
+      { h2: 'Cientos de consultas por día, ordenadas', body: `<p>Un laboratorio con varias sedes recibe cientos de mensajes por día: órdenes, preparación, obras sociales, horarios y resultados. El agente resuelve lo repetitivo y deja en la bandeja del equipo sólo lo que necesita una persona, con la orden ya leída y la sede identificada. También puede dar los <a href="/turnos-por-whatsapp/">turnos de extracción por WhatsApp</a>.</p>` },
       { h2: 'Por dónde empezar', body: `<p>No hace falta automatizar todo de una vez. Se puede arrancar por la lectura de órdenes, que suele ser donde más tiempo se va, y después sumar las reglas por sede y la derivación.</p><p>En el diagnóstico vemos cómo atienden hoy, qué sistema usan y qué conviene hacer primero.</p>` },
       { h2: 'Cuánto cuesta', body: `<p>El agente de WhatsApp arranca en <strong>USD 69 por mes</strong>, sin permanencia (<a href="/precios/">ver planes</a>). La integración con el sistema del laboratorio (GLYMS u otro) y la lectura de órdenes se cotizan aparte, según cuántas sedes y estudios tengas.</p>` },
       { h2: 'Guías para profundizar', body: list([
@@ -372,7 +380,7 @@ pages.push(
     waText: 'Hola, quiero ver el agente de WhatsApp', ctaLabel: 'Consultar por WhatsApp',
     styles: '.billing{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}.billing button{cursor:pointer;font:inherit;background:transparent}.billing button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}.pricing-grid{align-items:center;grid-template-columns:1fr 1.12fr 1fr}.plan-featured{border:2px solid var(--accent);padding:32px 24px}.card .plan-price{font-family:Syne,sans-serif;font-size:2rem;color:var(--white);margin:22px 0 8px}.plan-featured .plan-price{font-size:2.3rem}.plan-price small{font:400 1rem "DM Sans",sans-serif}.card .plan-note{font-size:.8rem;margin-top:12px}.card .plan-saving{color:var(--accent);margin:12px 0}.plan .btn{margin-top:20px}.plan-featured .num{font-size:.9rem}@media(max-width:800px){.pricing-grid{grid-template-columns:1fr}}',
     sections: [
-      { h2: 'Mensual o anual', body: `<p>Con el pago anual tenés 2 meses gratis: pagás 10 meses y usás 12.</p><div class="billing" role="group" aria-label="Período de facturación"><button type="button" class="btn-ghost" data-billing="monthly" aria-pressed="true">Mensual</button><button type="button" class="btn-ghost" data-billing="annual" aria-pressed="false">Anual · 2 meses gratis</button></div><p>Turnos y cobros con Mercado Pago desde Negocio.</p><div class="grid pricing-grid">${plans.map(([name, price, audience]) => `<article class="card plan${name === 'Negocio' ? ' plan-featured' : ''}">${name === 'Negocio' ? '<span class="num">El más elegido</span>' : ''}<h3>${name}</h3><p>${audience}</p><div aria-live="polite" aria-atomic="true"><p class="plan-price" data-monthly="${price}">USD ${price}<small> / mes</small></p><p class="plan-saving" hidden>Ahorrás USD ${price * 2} por año.</p></div><a class="btn" data-plan="${name}" href="${waLink('Hola, quiero elegir el plan ' + name + ' con pago mensual')}" target="_blank" rel="noopener noreferrer">Elegir ${name}</a><p class="plan-note">Sin permanencia. Cancelás cuando quieras.</p></article>`).join('')}</div>` },
+      { h2: 'Mensual o anual', body: `<p>Con el pago anual tenés 2 meses gratis: pagás 10 meses y usás 12.</p><div class="billing" role="group" aria-label="Período de facturación"><button type="button" class="btn-ghost" data-billing="monthly" aria-pressed="true">Mensual</button><button type="button" class="btn-ghost" data-billing="annual" aria-pressed="false">Anual · 2 meses gratis</button></div><p><a href="/turnos-por-whatsapp/">Turnos</a> y cobros con Mercado Pago desde Negocio.</p><div class="grid pricing-grid">${plans.map(([name, price, audience]) => `<article class="card plan${name === 'Negocio' ? ' plan-featured' : ''}">${name === 'Negocio' ? '<span class="num">El más elegido</span>' : ''}<h3>${name}</h3><p>${audience}</p><div aria-live="polite" aria-atomic="true"><p class="plan-price" data-monthly="${price}">USD ${price}<small> / mes</small></p><p class="plan-saving" hidden>Ahorrás USD ${price * 2} por año.</p></div><a class="btn" data-plan="${name}" href="${waLink('Hola, quiero elegir el plan ' + name + ' con pago mensual')}" target="_blank" rel="noopener noreferrer">Elegir ${name}</a><p class="plan-note">Sin permanencia. Cancelás cuando quieras.</p></article>`).join('')}</div>` },
       { h2: 'La conexión con tu sistema', body: '<p>La integración con el sistema del negocio se cotiza aparte en todos los planes, incluido Pro. Definimos el alcance antes de empezar.</p><p><a href="/agente-whatsapp/">Mirá qué hace el agente de WhatsApp →</a></p>' },
       { h2: '¿Tenés un taller o hacés obras?', body: '<p><a href="/obras/">Obras y rentabilidad, USD 69 por mes →</a></p>' },
     ],
@@ -392,6 +400,102 @@ pages.push(
   }
 );
 
+// Turnos por WhatsApp + alternativas (09/12, auditoría AEO: nadie nos encontraba en estas búsquedas)
+pages.push({
+  path: '/turnos-por-whatsapp/', short: 'Turnos por WhatsApp', crumb: null,
+  title: 'Turnos por WhatsApp con un agente que agenda solo | Autopilot',
+  desc: 'Agente de WhatsApp que da turnos: ofrece horarios libres, confirma, cobra la seña con Mercado Pago, manda recordatorios y reprograma. Para consultorios, estética, talleres y laboratorios.',
+  label: 'Turnos por WhatsApp',
+  h1: 'Turnos por WhatsApp sin que nadie tenga que contestar',
+  lead: 'Tu cliente escribe "¿tenés algo el jueves a la tarde?" y el agente le ofrece los horarios libres, le reserva el que elige y, si trabajás con seña, le manda el link de pago. Todo en el mismo chat de WhatsApp.',
+  schema: service('Turnos por WhatsApp', 'Agente de WhatsApp con IA que agenda turnos, cobra señas con Mercado Pago, envía recordatorios y permite reprogramar o cancelar.', { offers: { '@type': 'Offer', name: 'Plan Negocio', price: '149', priceCurrency: 'USD' } }),
+  sections: [
+    { h2: 'Cómo funciona', body: `<div class="grid">${[
+      card('01', 'Entiende lo que pide', 'Lee mensajes como "este jueves después de las 18" o "lo antes posible" y busca desde ese día en adelante.'),
+      card('02', 'Ofrece horarios reales', 'Consulta tu agenda (franjas, profesionales y servicios) y sólo propone lo que está libre.'),
+      card('03', 'Confirma y cobra la seña', 'Cuando el cliente dice que sí, reserva el turno. Si pedís seña, le manda el link de Mercado Pago.'),
+      card('04', 'Recuerda y reprograma', 'Manda el recordatorio antes del turno. Si el cliente no puede ir, lo cambia o lo cancela por el mismo chat.'),
+    ].join('')}</div>` },
+    { h2: 'Para qué negocios sirve', body: list([
+      '<strong>Consultorios y clínicas:</strong> turnos por profesional y por práctica, con los datos que necesitás antes de la consulta.',
+      '<strong>Centros de estética y peluquerías:</strong> cada servicio con su duración, seña para no perder turnos por ausencias.',
+      '<strong>Talleres y servicios técnicos:</strong> franjas de recepción por día y aviso cuando el cupo se llena.',
+      '<strong>Laboratorios:</strong> turnos de extracción por sede, junto con la <a href="/rubros/laboratorios/">lectura de órdenes médicas</a>.',
+      '<strong>Inmobiliarias:</strong> visitas a propiedades y tasaciones, con la dirección y el horario confirmados.',
+    ]) },
+    { h2: 'Qué se conecta', body: `<p>El agente trabaja con <strong>Google Calendar</strong>, así seguís viendo la agenda donde la ves hoy. Las señas se cobran con <strong>Mercado Pago</strong>. Cuando una consulta necesita una persona, pasa a tu equipo con la conversación completa en una bandeja compartida.</p>` },
+    { h2: 'Cuánto cuesta', body: `<p>Los turnos y los cobros con Mercado Pago vienen en el plan <strong>Negocio, USD 149 por mes</strong>, sin permanencia (<a href="/precios/">ver planes</a>). Antes de prenderlo armamos con vos los servicios, horarios y reglas de tu agenda.</p>` },
+    { h2: 'Para seguir leyendo', body: list([
+      '<a href="/guias/cuanto-cuesta-un-bot-de-whatsapp/">Cuánto cuesta un bot de WhatsApp</a>',
+      '<a href="/guias/whatsapp-business-o-agente-con-ia/">WhatsApp Business o agente con IA: cuál te conviene</a>',
+      '<a href="/alternativas/">Autopilot frente a otras plataformas de chatbots</a>',
+    ]) },
+  ],
+  faq: [
+    ['¿El cliente tiene que bajar una app?', 'No. Pide el turno por WhatsApp, como ya lo hace hoy.'],
+    ['¿Qué pasa si dos personas piden el mismo horario?', 'El agente vuelve a verificar el horario justo antes de confirmar. Si se ocupó, ofrece el siguiente libre.'],
+    ['¿Puedo seguir dando turnos a mano?', 'Sí. Los turnos que cargás vos en la agenda también cuentan, y el agente no ofrece esos horarios.'],
+    ['¿Sirve si tengo varios profesionales?', 'Sí. Cada profesional tiene su agenda y sus servicios, y el agente ofrece sólo lo que cada uno hace.'],
+  ],
+  ctaTitle: 'Contanos cómo das turnos hoy',
+  waText: 'Hola, quiero dar turnos por WhatsApp con el agente.', ctaLabel: 'Escribinos por WhatsApp',
+});
+
+// Alternativas: sin precios de terceros (cambian seguido y las fuentes no coinciden). Comparación por forma de trabajo.
+const ALT = [
+  { slug: 'cliengo', name: 'Cliengo', site: 'cliengo.com', es: 'una plataforma argentina de chatbots para web y WhatsApp, muy usada para captar y calificar consultas de ventas' },
+  { slug: 'botmaker', name: 'Botmaker', site: 'botmaker.com', es: 'una plataforma para que equipos de atención y marketing armen y operen bots de WhatsApp a escala' },
+  { slug: 'treble', name: 'Treble', site: 'treble.ai', es: 'una plataforma de WhatsApp para empresas medianas y grandes, enfocada en campañas, encuestas y conversaciones a escala' },
+  { slug: 'wati', name: 'Wati', site: 'wati.io', es: 'una plataforma internacional de WhatsApp Business API con bandeja compartida, campañas y un constructor de bots' },
+];
+const altRows = [
+  ['Quién arma el bot', 'Tu equipo, con el constructor de la plataforma y su ayuda inicial', 'Nosotros, a partir de cómo atendés hoy'],
+  ['Precio', 'Plan mensual y, en general, costos por conversación o mensaje según el plan (ver su web)', 'Abono fijo en USD desde 69 por mes; la integración con tu sistema se cotiza aparte'],
+  ['Turnos y señas', 'Según el plan o con integraciones externas', 'Turnero propio con Google Calendar y seña con Mercado Pago (plan Negocio)'],
+  ['Conexión con tu sistema', 'Con APIs o integraciones que arma tu equipo', 'La hacemos nosotros: ERP, sistema de laboratorio, planillas'],
+  ['Soporte', 'Mesa de ayuda de la plataforma', 'Hablás con quien armó tu agente, por WhatsApp'],
+];
+const altTable = (name) => `<div class="table-wrap"><table class="table"><thead><tr><th></th><th>${name} (forma de trabajo habitual)</th><th>Autopilot</th></tr></thead><tbody>${altRows.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td></tr>`).join('')}</tbody></table></div>`;
+for (const a of ALT) pages.push({
+  path: `/alternativas/${a.slug}/`, short: `Alternativa a ${a.name}`, crumb: ['/alternativas/', 'Alternativas'],
+  title: `Alternativa a ${a.name} para empresas argentinas | Autopilot`,
+  desc: `¿Buscás una alternativa a ${a.name}? Comparamos cómo trabaja cada uno: quién arma el bot, cómo se cobra, turnos, cobros con Mercado Pago y conexión con tu sistema.`,
+  label: 'Alternativas', h1: `Alternativa a ${a.name}: cuándo te conviene cada uno`,
+  lead: `${a.name} es ${a.es}. Autopilot trabaja distinto: te armamos el agente de WhatsApp a medida y lo conectamos con tu sistema. Acá va la comparación honesta.`,
+  schema: { '@context': 'https://schema.org', '@type': 'WebPage', name: `Alternativa a ${a.name}`, about: [{ '@type': 'SoftwareApplication', name: a.name, url: 'https://' + a.site }, { '@type': 'Service', name: 'Agente de WhatsApp de Autopilot', provider }] },
+  sections: [
+    { h2: 'La diferencia en una tabla', body: altTable(a.name) + `<p class="small">Los planes y precios de ${a.name} cambian; revisalos en <a href="https://${a.site}" rel="nofollow noopener" target="_blank">${a.site}</a>. Comparación actualizada a diciembre de 2026.</p>` },
+    { h2: `Cuándo te conviene ${a.name}`, body: `<p>Si tenés a alguien en tu equipo con tiempo para armar flujos, probar y ajustar el bot, y querés manejar todo vos desde una plataforma, ${a.name} es una buena opción.</p>` },
+    { h2: 'Cuándo te conviene Autopilot', body: list([
+      'No tenés quién arme y mantenga el bot, y preferís que lo haga alguien que entiende tu negocio.',
+      'Necesitás que el agente consulte tu sistema: stock, precios, estudios, estado de pedidos.',
+      'Querés turnos con seña o cobros con Mercado Pago dentro del mismo chat.',
+      'Querés un abono fijo en USD y saber de antemano cuánto vas a pagar.',
+    ]) },
+    { h2: 'Un caso real', body: `<p>Para una red de laboratorios armamos el agente que lee órdenes médicas, cruza cada estudio con su sistema y deriva al call center cuando hace falta. Hoy atiende unas <strong>6.500 conversaciones y 36.000 mensajes por mes</strong>. <a href="/casos/laboratorio-biorossi/">Ver el caso →</a></p>` },
+  ],
+  faq: [
+    [`¿Puedo pasarme de ${a.name} a Autopilot sin cambiar de número?`, 'En la mayoría de los casos sí: el número de WhatsApp se migra al nuevo proveedor. Lo vemos en el diagnóstico antes de tocar nada.'],
+    ['¿Cuánto tarda en estar funcionando?', 'Depende de cuánto haya que conectar. Un agente que contesta consultas y da turnos sale en días; la integración con tu sistema lleva más.'],
+  ],
+  ctaTitle: `¿Estás evaluando ${a.name}? Charlemos antes`,
+  waText: `Hola, estoy comparando Autopilot con ${a.name}.`, ctaLabel: 'Escribinos por WhatsApp',
+});
+pages.push({
+  path: '/alternativas/', short: 'Alternativas', crumb: null,
+  title: 'Alternativas a Cliengo, Botmaker, Treble y Wati en Argentina | Autopilot',
+  desc: 'Comparación entre plataformas de chatbots de WhatsApp (Cliengo, Botmaker, Treble, Wati) y un agente armado a medida. Cuándo conviene cada opción.',
+  label: 'Alternativas', h1: 'Plataforma de chatbots o agente armado a medida',
+  lead: 'Las plataformas te dan las herramientas para que tu equipo arme el bot. Nosotros lo armamos y lo conectamos con tu sistema. Las dos cosas sirven; depende de quién tenga tiempo de hacerlo.',
+  schema: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Alternativas a plataformas de chatbots de WhatsApp' },
+  sections: [
+    { h2: 'Comparaciones', body: `<div class="grid">${ALT.map(a => linkCard(`/alternativas/${a.slug}/`, `Alternativa a ${a.name}`, a.es.charAt(0).toUpperCase() + a.es.slice(1) + '.')).join('')}</div>` },
+    { h2: 'En resumen', body: altTable('Plataformas de chatbots') },
+  ],
+  ctaTitle: 'Contanos qué estás evaluando',
+  waText: 'Hola, estoy comparando opciones de bot de WhatsApp.', ctaLabel: 'Escribinos por WhatsApp',
+});
+
 // Guías (tools/guias/*.js): una página por archivo + índice /guias/.
 const GUIAS_DIR = path.join(ROOT, 'tools/guias');
 const guias = fs.readdirSync(GUIAS_DIR).filter(f => f.endsWith('.js')).sort().map(f => require(path.join(GUIAS_DIR, f)));
@@ -399,9 +503,9 @@ const author = { '@type': 'Person', name: 'Fernando Alonso', url: SITE + '/ferna
 for (const g of guias) {
   const url = SITE + '/guias/' + g.slug + '/';
   pages.push({
-    path: '/guias/' + g.slug + '/', short: g.short, crumb: ['/guias/', 'Guías'], guia: g.date,
+    path: '/guias/' + g.slug + '/', short: g.short, crumb: ['/guias/', 'Guías'], guia: g.updated || g.date,
     title: g.title, desc: g.desc, label: g.label, h1: g.h1, lead: g.lead,
-    schema: { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.desc, datePublished: g.date, dateModified: g.date, author, publisher: provider, mainEntityOfPage: url, inLanguage: 'es-AR' },
+    schema: { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.desc, datePublished: g.date, dateModified: g.updated || g.date, author, publisher: provider, mainEntityOfPage: url, inLanguage: 'es-AR' },
     sections: g.sections.map(x => ({ ...x, body: x.body.replace(/<table class="table">([\s\S]*?)<\/table>/g, '<div class="table-wrap"><table class="table">$1</table></div>') })),
     faq: g.faq,
   });

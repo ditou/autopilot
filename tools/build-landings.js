@@ -110,8 +110,8 @@ const ESC_AG = [
       [1600, 'out', 'Necesito 10 para mi local, ¿hacen precio por cantidad?'], [700, 'tip'], [1300, 'in', 'Por cantidad te atiende Lucas, de mayoristas. Ya le paso tu pedido 👍'], [900, 'f1'], [1300, 'f2']] },
 ];
 const agente = pagina({
-  p: '/agente-whatsapp/', title: 'Este mensaje vale $26.400 y nadie lo contestó · Agente de WhatsApp | Autopilot',
-  desc: 'Un agente en el WhatsApp de tu negocio: contesta con tus precios, arma el pedido, lo cobra con Mercado Pago y lo deja cargado. Probalo 7 días gratis.',
+  p: '/agente-whatsapp/', title: 'Agente de WhatsApp con IA para pymes, desde USD 69 por mes | Autopilot',
+  desc: 'Agente de WhatsApp con IA para negocios de Argentina: contesta con tus precios, arma el pedido, lo cobra con Mercado Pago y lo deja cargado. Probalo 7 días gratis.',
   sticky: `<a class="btn btn-main sticky-cta" href="${regAg}">Probalo 7 días gratis</a>`,
   scripts: `<script>(function(){ ${H.PLAYER(ESC_AG)} })();</script>`,
   cuerpo: `
@@ -183,7 +183,7 @@ const agente = pagina({
 const ctaOb = WA('Hola, vi el video de las obras. Quiero probar Obras y rentabilidad 7 días gratis.');
 const OBRAS = [['ADROGUÉ', 'Toldo retráctil 6 m', 1240000, 26], ['LOMAS', 'Pérgola + policarbonato', -180000, -6], ['BANFIELD', 'Cerramiento de balcón', 860000, 19], ['TEMPERLEY', 'Techo de policarbonato', 410000, 11]];
 const obras = pagina({
-  p: '/obras/', title: 'Una de tus obras te hace perder plata. ¿Sabés cuál? · Obras y rentabilidad | Autopilot',
+  p: '/obras/', title: 'Rentabilidad por obra para talleres y contratistas, USD 69 por mes | Autopilot',
   desc: 'Cargás cada obra con presupuesto, cobros y gastos, y ves la ganancia real, lo que falta cobrar y el estado. Para talleres y contratistas. USD 69 por mes, 7 días gratis.',
   sticky: `<a class="btn btn-main sticky-cta" href="${ctaOb}" target="_blank" rel="noopener">Probalo 7 días gratis</a>`,
   scripts: `<script>

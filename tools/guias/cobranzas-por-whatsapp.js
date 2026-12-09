@@ -2,11 +2,12 @@ module.exports = {
   slug: 'cobranzas-por-whatsapp',
   short: 'Automatizar cobranzas por WhatsApp',
   title: 'Automatizar cobranzas por WhatsApp en tu pyme | Autopilot',
-  desc: 'Cómo automatizar cobranzas por WhatsApp en tu pyme o distribuidora: recordatorio de pago por WhatsApp, promesas, conciliación, tonos y API oficial.',
+  desc: 'Cómo automatizar cobranzas por WhatsApp y cobrar a clientes morosos en tu pyme: recordatorios, link de pago, promesas, conciliación y API oficial.',
   label: 'Guía · WhatsApp',
   h1: 'Cómo automatizar cobranzas por WhatsApp sin dañar la relación con tus clientes',
   lead: 'Para automatizar cobranzas por WhatsApp en una pyme o distribuidora con cuenta corriente necesitás tres cosas: una secuencia de recordatorios antes y después del vencimiento con tono respetuoso, conciliación diaria para no reclamar lo que ya entró y la API oficial de WhatsApp para evitar bloqueos de tu número. Cuando el cliente responde con una promesa de pago o un reclamo, el flujo frena los avisos y deriva el caso a una persona.',
   date: '2026-12-07',
+  updated: '2026-12-09',
   sections: [
     {
       h2: 'Por qué la cobranza en cuenta corriente se traba cuando se hace a mano',
@@ -19,6 +20,24 @@ module.exports = {
 <li><strong>Tono inconsistente:</strong> según quién agarre el teléfono ese día, un aviso sale demasiado seco y el otro demasiado tibio.</li>
 </ul>
 <p>En <a href="/rubros/distribuidoras/">distribuidoras que trabajan con cuenta corriente</a>, ordenar este circuito es clave porque el capital de trabajo depende de cobrar a término sin perder clientes buenos.</p>`
+    },
+    {
+      h2: 'Cómo cobrarle a los morosos por WhatsApp sin llamar uno por uno',
+      body: `<p>Si tenés treinta o cien clientes con saldo vencido, sentarte a llamar uno por uno te consume toda la mañana y terminás pateando la tarea. Para cobrarle a los morosos por WhatsApp de forma ordenada, podés seguir este circuito paso a paso:</p>
+<ol>
+<li><strong>Armá la lista de deudores con monto y antigüedad:</strong> antes de mandar un solo mensaje, bajá de tu planilla o sistema el listado conciliado con el banco. Anotá nombre, teléfono, número de factura, importe exacto y días de atraso (por ejemplo: de 1 a 7 días, de 8 a 20 días y más de 20 días), porque no se le escribe igual al que se olvidó ayer que al que debe hace un mes.</li>
+<li><strong>Mandá un primer recordatorio amable con link de pago de Mercado Pago:</strong> para vencimientos recientes, enviá un aviso corto y cordial con el detalle de la factura y un link de pago de Mercado Pago con el monto cargado. Cuanto menos pasos tenga que hacer el cliente desde el celular, más rápido te paga. Si el monto es alto, dejale también el alias para transferir.</li>
+<li><strong>Enviá un segundo aviso pidiendo una fecha:</strong> si pasaron entre 5 y 7 días y no entró el pago ni hubo respuesta, mandá un segundo mensaje más directo preguntando para qué día puede programar el pago. Eso obliga a pasar del silencio a un compromiso concreto sin sonar agresivo.</li>
+<li><strong>Registrá las promesas de pago:</strong> apenas el cliente responde "el jueves te transfiero", anotá esa fecha en la ficha del deudor y frená cualquier recordatorio automático hasta el viernes a la mañana. Si cumple, imputás el pago; si no entró la plata al día siguiente de la fecha pactada, recién ahí retomás el seguimiento.</li>
+<li><strong>Pasá el caso a una persona cuando hace falta:</strong> si el cliente discute una factura, reclama mercadería fallada, debe varias boletas juntas o ya incumplió una promesa de pago, cortá los mensajes automáticos y derivá el chat a administración o al dueño para resolverlo por teléfono.</li>
+</ol>
+<p>Igual de importante es saber <strong>qué no hacer</strong> al cobrar por WhatsApp:</p>
+<ul class="list">
+<li><strong>No mandes mensajes amenazantes:</strong> los aprietes rompen la relación comercial y muchas veces hacen que el cliente deje de contestar.</li>
+<li><strong>No escribas fuera de horario:</strong> evitá mandar cobranzas de noche, sábados a la tarde, domingos o feriados. Respetá el horario comercial de lunes a viernes.</li>
+<li><strong>Nunca armes grupos de WhatsApp con morosos:</strong> ventilar deudas delante de otros clientes es un error grave de trato comercial y te puede traer problemas legales.</li>
+</ul>
+<p>Tené en cuenta cómo funciona el envío desde la API oficial: los recordatorios que inicia tu negocio (cuando el cliente no te escribió en las últimas 24 horas) salen como <strong>mensajes de plantilla de Meta</strong> aprobados en categoría utilidad. En Argentina cuestan unos USD 0,03 cada uno (tarifa aproximada de utilidad, vigente desde oct-2026), aunque el valor final depende del proveedor y conviene verificarlo en el cuadro vigente de Meta.</p>`
     },
     {
       h2: 'Cómo armar un recordatorio de pago por WhatsApp en cada etapa',
@@ -134,6 +153,10 @@ module.exports = {
     [
       '¿Cuánto cobra Meta por enviar recordatorios de pago con la API oficial?',
       'Meta cobra por conversación según la categoría del mensaje, como las plantillas de utilidad para avisos de vencimiento. Como las tarifas dependen del proveedor de API y de los cuadros vigentes de Meta, conviene verificar los valores actualizados antes de lanzar el envío.'
+    ],
+    [
+      '¿Cómo cobrar a clientes morosos por WhatsApp sin llamar uno por uno?',
+      'Armá una lista conciliada con monto y días de atraso, enviá un primer recordatorio amable con link de pago de Mercado Pago y un segundo aviso pidiendo fecha concreta si no hubo respuesta. Registrá cada promesa de pago para pausar los envíos hasta ese día y derivá el caso a una persona si hay reclamos, deudas grandes o promesas incumplidas.'
     ]
   ]
 };
