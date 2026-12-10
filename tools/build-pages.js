@@ -426,7 +426,7 @@ pages.push({
       '<strong>Inmobiliarias:</strong> visitas a propiedades y tasaciones, con la dirección y el horario confirmados.',
     ]) },
     { h2: 'Qué se conecta', body: `<p>El agente trabaja con <strong>Google Calendar</strong>, así seguís viendo la agenda donde la ves hoy. Las señas se cobran con <strong>Mercado Pago</strong>. Cuando una consulta necesita una persona, pasa a tu equipo con la conversación completa en una bandeja compartida.</p>` },
-    { h2: 'Cuánto cuesta', body: `<p>Los turnos y los cobros con Mercado Pago vienen en el plan <strong>Negocio, USD 149 por mes</strong>, sin permanencia y con <strong>7 días de prueba gratis</strong> con la agenda incluida (<a href="/precios/">ver planes</a>). Antes de prenderlo armamos con vos los servicios, horarios y reglas de tu agenda.</p>` },
+    { h2: 'Cuánto cuesta', body: `<p>Los turnos se suman al plan Inicial por <strong>USD 15 más por mes (USD 84 en total)</strong>. Si además querés cobrar la seña con Mercado Pago, el plan <strong>Negocio, USD 149 por mes</strong>, trae turnos y cobros incluidos. Sin permanencia y con <strong>7 días de prueba gratis</strong> con la agenda incluida (<a href="/precios/">ver planes</a>). Antes de prenderlo armamos con vos los servicios, horarios y reglas de tu agenda.</p>` },
     { h2: 'Para seguir leyendo', body: list([
       '<a href="/guias/cuanto-cuesta-un-bot-de-whatsapp/">Cuánto cuesta un bot de WhatsApp</a>',
       '<a href="/guias/whatsapp-business-o-agente-con-ia/">WhatsApp Business o agente con IA: cuál te conviene</a>',
