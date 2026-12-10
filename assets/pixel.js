@@ -23,7 +23,7 @@
   function trackConversions() {
     if (IS_GRACIAS && window.fbq) window.fbq('track', 'Lead');
     document.addEventListener('click', function (ev) {
-      var a = ev.target && ev.target.closest && ev.target.closest('a[href*="wa.me"],a[href*="api.whatsapp.com"]');
+      var a = ev.target && ev.target.closest && ev.target.closest('a[href*="wa.me"],a[href*="api.whatsapp.com"],a[href*="registro.html"]');
       if (!a) return;
       if (window.fbq) window.fbq('track', 'Contact');
       if (window.gtag && CONV_WHATSAPP) window.gtag('event', 'conversion', { send_to: ADS_ID + '/' + CONV_WHATSAPP });

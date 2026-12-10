@@ -79,7 +79,8 @@ ${p.styles ? `  <style>${p.styles}</style>\n` : ''}<script src="/assets/pixel.js
         <p class="lead">${p.lead}</p>
 ${p.guia ? `        <p class="guia-meta">Por Fernando Alonso · Actualizado el ${p.guia.split('-').reverse().join('/')}</p>
 ` : ''}        <div class="actions">
-${p.waText ? `          <a class="btn" href="${waLink(p.waText)}" target="_blank" rel="noopener noreferrer">${p.ctaLabel}</a>` : `          <a class="btn" href="/#contacto">Pedir diagnóstico gratis</a>
+${p.waText ? `          <a class="btn" href="${waLink(p.waText)}" target="_blank" rel="noopener noreferrer">${p.ctaLabel}</a>${p.trialUrl ? `
+          <a class="btn-ghost" href="${p.trialUrl}">Probalo 7 días gratis</a>` : ''}` : `          <a class="btn" href="/#contacto">Pedir diagnóstico gratis</a>
           <a class="btn-ghost" href="${WA}" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>`}
         </div>
       </div>
@@ -105,7 +106,8 @@ ${p.faq ? `
           <h2>${p.ctaTitle || 'Contanos qué querés automatizar'}</h2>
           <p>${p.ctaDesc || 'El diagnóstico es gratis. Te decimos si vale la pena, qué alcance tendría, en cuánto tiempo y cuánto cuesta.'}</p>
           <div class="actions">
-${p.waText ? `            <a class="btn" href="${waLink(p.waText)}" target="_blank" rel="noopener noreferrer">${p.ctaLabel}</a>` : `            <a class="btn" href="/#contacto">Pedir diagnóstico</a>
+${p.waText ? `            <a class="btn" href="${waLink(p.waText)}" target="_blank" rel="noopener noreferrer">${p.ctaLabel}</a>${p.trialUrl ? `
+            <a class="btn-ghost" href="${p.trialUrl}">Probalo 7 días gratis</a>` : ''}` : `            <a class="btn" href="/#contacto">Pedir diagnóstico</a>
             <a class="btn-ghost" href="${WA}" target="_blank" rel="noopener noreferrer">WhatsApp: +54 9 11 5767-6283</a>`}
           </div>
         </div>
@@ -424,7 +426,7 @@ pages.push({
       '<strong>Inmobiliarias:</strong> visitas a propiedades y tasaciones, con la dirección y el horario confirmados.',
     ]) },
     { h2: 'Qué se conecta', body: `<p>El agente trabaja con <strong>Google Calendar</strong>, así seguís viendo la agenda donde la ves hoy. Las señas se cobran con <strong>Mercado Pago</strong>. Cuando una consulta necesita una persona, pasa a tu equipo con la conversación completa en una bandeja compartida.</p>` },
-    { h2: 'Cuánto cuesta', body: `<p>Los turnos y los cobros con Mercado Pago vienen en el plan <strong>Negocio, USD 149 por mes</strong>, sin permanencia (<a href="/precios/">ver planes</a>). Antes de prenderlo armamos con vos los servicios, horarios y reglas de tu agenda.</p>` },
+    { h2: 'Cuánto cuesta', body: `<p>Los turnos y los cobros con Mercado Pago vienen en el plan <strong>Negocio, USD 149 por mes</strong>, sin permanencia y con <strong>7 días de prueba gratis</strong> con la agenda incluida (<a href="/precios/">ver planes</a>). Antes de prenderlo armamos con vos los servicios, horarios y reglas de tu agenda.</p>` },
     { h2: 'Para seguir leyendo', body: list([
       '<a href="/guias/cuanto-cuesta-un-bot-de-whatsapp/">Cuánto cuesta un bot de WhatsApp</a>',
       '<a href="/guias/whatsapp-business-o-agente-con-ia/">WhatsApp Business o agente con IA: cuál te conviene</a>',
@@ -439,6 +441,7 @@ pages.push({
   ],
   ctaTitle: 'Contanos cómo das turnos hoy',
   waText: 'Hola, quiero dar turnos por WhatsApp con el agente.', ctaLabel: 'Escribinos por WhatsApp',
+  trialUrl: 'https://app.autopilot.com.ar/registro.html?rubro=salud&amp;utm_source=google&amp;utm_medium=cpc&amp;utm_campaign=turnos',
 });
 
 // Alternativas: sin precios de terceros (cambian seguido y las fuentes no coinciden). Comparación por forma de trabajo.
