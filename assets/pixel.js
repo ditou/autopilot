@@ -1,4 +1,4 @@
-/* Meta Pixel + etiqueta de Google Ads con consentimiento: carga sólo si la persona acepta. Elección guardada en localStorage (ap_cookies). */
+/* Meta Pixel + etiqueta de Google Ads. Desde 13/12 cargan siempre (aviso informativo) y se apagan si la persona elige «No». Elección en localStorage (ap_cookies). */
 (function () {
   var PIXEL_ID = '1704220337793911';
   var KEY = 'ap_cookies';
@@ -45,23 +45,27 @@
 
   var choice = null;
   try { choice = localStorage.getItem(KEY); } catch (e) {}
-  if (choice === 'si') { loadAll(); return; }
   if (choice === 'no') return;
+  loadAll();
+  if (choice === 'si') return;
 
   function showBar() {
     var bar = document.createElement('div');
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Aviso de cookies');
     bar.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#111114;color:#f2f1ec;border:1px solid #2a2a30;border-radius:12px;padding:14px 16px;font:14px/1.45 system-ui,sans-serif;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 8px 30px rgba(0,0,0,.4)';
-    bar.innerHTML = '<span style="flex:1 1 260px">Usamos cookies de Meta y Google para medir nuestros anuncios. ¿Lo activamos? <a href="/privacidad/#cookies" style="color:#c8f135">Más info</a></span>' +
-      '<button type="button" data-v="no" style="background:transparent;color:#f2f1ec;border:1px solid #444;border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit">No</button>' +
-      '<button type="button" data-v="si" style="background:#c8f135;color:#060608;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit;font-weight:600">Aceptar</button>';
+    bar.innerHTML = '<span style="flex:1 1 260px">Usamos cookies de Meta y Google para medir nuestros anuncios. <a href="/privacidad/#cookies" style="color:#c8f135">Más info</a></span>' +
+      '<button type="button" data-v="no" style="background:transparent;color:#f2f1ec;border:1px solid #444;border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit">No quiero</button>' +
+      '<button type="button" data-v="si" style="background:#c8f135;color:#060608;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit;font-weight:600">Entendido</button>';
     bar.addEventListener('click', function (ev) {
       var v = ev.target && ev.target.getAttribute('data-v');
       if (!v) return;
       try { localStorage.setItem(KEY, v); } catch (e) {}
       bar.remove();
-      if (v === 'si') loadAll();
+      if (v === 'no') {
+        if (window.fbq) window.fbq('consent', 'revoke');
+        if (window.gtag) window.gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+      }
     });
     document.body.appendChild(bar);
   }

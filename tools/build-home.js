@@ -285,7 +285,7 @@ const CSS = `<style>
   .foot a:hover { color: var(--ink); }
 
   @media (max-width: 980px) {
-    .hero-grid, .obras, .contact, .who { grid-template-columns: 1fr; }
+    .hero-grid, .obras, .contact, .who { grid-template-columns: minmax(0, 1fr); }
     .stats { grid-template-columns: 1fr 1fr; }
     .pasos, .acc, .rub, .planes, .vs { grid-template-columns: 1fr; }
     .plan.dest { transform: none; }
@@ -347,7 +347,7 @@ const rubroHtml = ([slug, nombre, tareas, conecta]) => `        <div class="reve
           <h3>${nombre}</h3>
           <ul>${tareas.map(t => `<li>${t}</li>`).join('')}</ul>
           <p class="rub-conecta"><strong>Se conecta con:</strong> ${conecta}</p>
-          <a href="${ctaMain}&amp;rubro=${slug}" aria-label="Probalo con tu rubro: ${nombre}">Probalo con tu rubro →</a>
+          <a href="#demo" aria-label="Pedí la demo armada para tu rubro: ${nombre}">Pedí la demo para tu rubro →</a>
         </div>`;
 const rubLink = (href, texto) => `<a href="${href}" style="font-weight:700;text-decoration:underline">${texto}</a>`;
 
@@ -386,7 +386,7 @@ const headHome = head
 const NAV = `  <nav><div class="wrap nav-in">
     <a class="logo" href="/">Autopilot<span>.</span></a>
     <ul class="nav-links"><li><a href="#como">Cómo funciona</a></li><li><a href="#rubros">Rubros</a></li><li><a href="/obras/">Obras</a></li><li><a href="#precios">Precios</a></li><li><a href="#preguntas">Preguntas</a></li></ul>
-    <div class="nav-r"><a class="btn btn-ghost btn-sm" href="https://app.autopilot.com.ar/">Ingresar</a><a class="btn btn-main btn-sm" href="${ctaMain}">Probalo 7 días gratis</a></div>
+    <div class="nav-r"><a class="btn btn-ghost btn-sm" href="https://app.autopilot.com.ar/">Ingresar</a><a class="btn btn-main btn-sm" href="#demo">Pedí tu demo</a></div>
   </div></nav>`;
 const FOOTER = `  <footer><div class="wrap foot">
     <div><a class="logo" href="/">Autopilot<span>.</span></a><p style="margin-top:8px">© 2026 Autopilot · Buenos Aires, Argentina</p></div>
@@ -480,14 +480,14 @@ const html = `${headHome}${CSS_HOME}
   <main>
     <header class="hero"><div class="wrap hero-grid">
       <div>
-        <span class="pill"><i></i>Agentes de IA para tu negocio</span>
-        <h1>Este mensaje vale $26.400. <mark>Y nadie lo contestó.</mark></h1>
-        <p class="sub">Un agente en el WhatsApp de tu negocio contesta con tus precios, arma el pedido, lo cobra y lo deja cargado. A tu equipo le llega sólo lo que necesita una persona. El agente empieza por WhatsApp y se conecta con tu agenda, tus cobros y tus planillas.</p>
-        <div class="ctas"><a class="btn btn-main" href="${ctaMain}">Crear mi agente ${flecha}</a><a class="btn btn-ghost" href="#como">Ver cómo funciona</a></div>
-        <div class="checks"><span>${check}7 días gratis</span><span>${check}Sin permanencia</span><span>${check}Desde USD 69 por mes</span></div>
-        <div class="try"><small>PROBALO AHORA · 7 DÍAS GRATIS</small>
-          <a href="${ctaMain}"><span class="ic" style="background:var(--lima2);color:var(--lima-ink)">${flecha}</span><div><b>Creá tu cuenta en 2 minutos</b><span>Cargás tu carta, conectás tu WhatsApp y el agente empieza a atender.</span></div><span class="go">${flecha}</span></a>
-          <a href="${ctaSoporte}" target="_blank" rel="noopener"><span class="ic">${waIco}</span><div><b>Te ayudamos por WhatsApp</b><span>Si te trabás en algo, te lo dejamos andando con vos.</span></div><span class="go">${flecha}</span></a>
+        <span class="pill"><i></i>Caso real · Laboratorio Biorossi</span>
+        <h1>6.500 charlas por mes en WhatsApp. <mark>Sin sumar gente.</mark></h1>
+        <p class="sub">Es lo que hace todos los días el agente de Autopilot en <a href="/casos/laboratorio-biorossi/" style="color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px">Laboratorio Biorossi</a>: lee las órdenes, contesta y le pasa a la persona indicada la charla ya armada. Lo armamos para tu negocio, con tus precios y tus sistemas: pedidos, turnos, cobros o consultas.</p>
+        <div class="ctas"><a class="btn btn-main" href="#demo">Pedí tu demo armada ${flecha}</a><a class="btn btn-ghost" href="/casos/laboratorio-biorossi/">Ver el caso Biorossi</a></div>
+        <div class="checks"><span>${check}Armada con los datos de tu negocio</span><span>${check}Sin costo</span><span>${check}Te la mandamos por WhatsApp</span></div>
+        <div class="try"><small>OTRAS FORMAS DE EMPEZAR</small>
+          <a href="https://app.autopilot.com.ar/laboratorios-probar.html?utm_source=web&utm_content=home"><span class="ic" style="background:var(--lima2);color:var(--lima-ink)">${flecha}</span><div><b>¿Tenés un laboratorio?</b><span>Poné tu web y en 2 minutos probás el asistente con tus sedes y horarios.</span></div><span class="go">${flecha}</span></a>
+          <a href="${ctaMain}"><span class="ic">${flecha}</span><div><b>Preferís probarlo solo</b><span>Creá tu cuenta, 7 días gratis, desde USD 69 por mes.</span></div><span class="go">${flecha}</span></a>
         </div>
       </div>
       ${STAGE('Recreación con precios de ejemplo.')}
@@ -567,7 +567,7 @@ ${RUBROS.map(rubroHtml).join('\n')}
         <div class="paso reveal"><div class="n">3</div><h3>Atiende y te avisa</h3><p>Contesta, arma el pedido, cobra y le avisa a quien corresponda. Vos mirás el panel.</p>
           <div class="mini"><div class="nt"><b>Pedido #184 · $26.400</b><br><span style="color:var(--gray)">pagado · sale para Caseros</span></div><div class="nt" style="border-color:#f0b429"><b>Diego quiere hablar con vos</b><br><span style="color:var(--gray)">la charla ya está armada</span></div></div></div>
       </div>
-      <div class="centro"><a class="btn btn-main" href="${ctaMain}">Crear mi cuenta gratis ${flecha}</a><small>7 días gratis · te ayudamos por WhatsApp · sin permanencia</small></div>
+      <div class="centro"><a class="btn btn-main" href="#demo">Pedí tu demo armada ${flecha}</a><small>Armada con tu negocio · sin costo · te ayudamos por WhatsApp · sin permanencia</small></div>
     </div></section>
 
     <section><div class="wrap">
@@ -641,10 +641,13 @@ ${INTEGRACIONES.map(integracionHtml).join('\n')}
       <div class="faq">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
     </div></section>
 
-    <section id="contacto"><div class="wrap contact">
-      <div><span class="pill">Hablemos</span><h2>El próximo mensaje, <mark>que lo conteste alguien.</mark></h2><p>Dejanos tus datos y te escribimos por WhatsApp. O escribinos directo y lo vemos hoy.</p>
-        <div class="ctas"><a class="btn btn-main" href="${ctaMain}">${waIco} Escribinos por WhatsApp</a></div></div>
-      ${form.replace('¿Qué querés automatizar?', '¿Qué querés resolver?').replace('Pedir diagnóstico gratis', 'Quiero que me escriban')}
+    <section id="demo"><span id="contacto"></span><div class="wrap contact">
+      <div><span class="pill">Demo armada · sin costo</span><h2>Probalo con <mark>tu negocio</mark>, no con uno de ejemplo.</h2><p>Dejanos la web o el Instagram de tu negocio y tu WhatsApp. Armamos el agente con tus precios, horarios y servicios y te mandamos el link para que le escribas como si fueras un cliente. Si te sirve, lo vemos en 20 minutos.</p>
+        <div class="ctas"><a class="btn btn-ghost" href="${WA('Hola, quiero ver una demo de Autopilot con mi negocio.')}" target="_blank" rel="noopener">${waIco} Prefiero escribir por WhatsApp</a></div></div>
+      ${form.replace('Nueva consulta desde autopilot.com.ar', 'Pedido de demo armada (portada)')
+        .replace('<label for="empresa">Empresa</label>', '<label for="empresa">Web o Instagram del negocio</label>').replace('placeholder="Nombre de la empresa"', 'placeholder="tunegocio.com.ar o @tunegocio" required')
+        .replace('¿Qué querés automatizar?', '¿Qué querés que haga? (opcional)').replace('placeholder="Ej: carga de facturas, órdenes médicas, pedidos por WhatsApp…" required', 'placeholder="Ej: tomar pedidos, dar turnos, contestar precios, leer órdenes médicas…"')
+        .replace('Pedir diagnóstico gratis', 'Pedí tu demo armada')}
     </div></section>
   </main>
 
