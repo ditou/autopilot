@@ -508,6 +508,7 @@ const html = `${headHome}${CSS_HOME}
             <li>${check}<span>Contesta cobertura, preparación y horarios según la obra social y la sede.</span></li>
             <li>${check}<span>Deriva a la persona indicada con la orden y la consulta ya armadas.</span></li>
           </ul>
+          <blockquote style="margin:18px 0 4px;padding:14px 18px;border-left:3px solid var(--lima);background:var(--bg2);border-radius:0 12px 12px 0;font-size:1.02rem;color:var(--ink)">«Los pacientes mandan la orden por WhatsApp y al equipo ya le llega la ficha armada, con los estudios y la obra social. Hoy atendemos unas 6.500 conversaciones por mes sin agrandar el call center.»<cite style="display:block;font-style:normal;margin-top:8px;font-size:.88rem;color:var(--gray)">Matías · Laboratorio Biorossi</cite></blockquote>
           <div class="ctas"><a class="btn btn-ghost" href="/casos/laboratorio-biorossi/">Ver el caso completo ${flecha}</a></div>
         </div>
         <div class="caso-num">
