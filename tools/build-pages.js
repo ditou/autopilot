@@ -106,7 +106,8 @@ ${p.faq ? `
           <h2>${p.ctaTitle || 'Contanos qué querés automatizar'}</h2>
           <p>${p.ctaDesc || 'El diagnóstico es gratis. Te decimos si vale la pena, qué alcance tendría, en cuánto tiempo y cuánto cuesta.'}</p>
           <div class="actions">
-${p.waText ? `            <a class="btn" href="${waLink(p.waText)}" target="_blank" rel="noopener noreferrer">${p.ctaLabel}</a>${p.trialUrl ? `
+${p.demoUrl ? `            <a class="btn" href="${p.demoUrl}">${p.demoLabel || 'Armá tu demo'}</a>
+            <a class="btn-ghost" href="${waLink(p.waText || 'Hola, quiero ver una demo de Autopilot.')}" target="_blank" rel="noopener noreferrer">${p.ctaLabel || 'Escribinos por WhatsApp'}</a>` : p.waText ? `            <a class="btn" href="${waLink(p.waText)}" target="_blank" rel="noopener noreferrer">${p.ctaLabel}</a>${p.trialUrl ? `
             <a class="btn-ghost" href="${p.trialUrl}">Probalo 7 días gratis</a>` : ''}` : `            <a class="btn" href="/#contacto">Pedir diagnóstico</a>
             <a class="btn-ghost" href="${WA}" target="_blank" rel="noopener noreferrer">WhatsApp: +54 9 11 5767-6283</a>`}
           </div>
@@ -238,6 +239,7 @@ const pages = [
   },
   {
     path: '/rubros/laboratorios/', short: 'Laboratorios', crumb: null,
+    demoUrl: 'https://app.autopilot.com.ar/laboratorios-probar.html?utm_source=web&utm_content=rubro', demoLabel: 'Armá la demo con tu laboratorio', ctaTitle: 'Probalo con los datos de tu laboratorio', ctaDesc: 'Poné la web de tu labo y en 1 o 2 minutos tenés un asistente de prueba con tus sedes y horarios. Mandale una orden como si fueras un paciente. Sin registrarte.',
     title: 'Automatización para laboratorios clínicos | Autopilot',
     desc: 'Sistema de atención para laboratorios: lectura de órdenes médicas con IA, cruce con los códigos de tu sistema, reglas por sede y derivación. Caso real.',
     label: 'Rubro · Laboratorios y salud',
@@ -303,7 +305,7 @@ const pages = [
     ctaTitle: 'Contanos qué se carga a mano en tu distribuidora',
   },
   {
-    path: '/casos/laboratorio-biorossi/', short: 'Caso Biorossi', crumb: null, ogType: 'article',
+    path: '/casos/laboratorio-biorossi/', short: 'Caso Biorossi', crumb: null, ogType: 'article', demoUrl: 'https://app.autopilot.com.ar/laboratorios-probar.html?utm_source=web&utm_content=caso', demoLabel: 'Armá la demo con tu laboratorio', ctaTitle: '¿Tenés un laboratorio? Probalo con tus datos', ctaDesc: 'Poné la web de tu labo y en 1 o 2 minutos tenés un asistente de prueba con tus sedes y horarios. Sin registrarte.',
     title: 'Caso Laboratorio Biorossi: atención con IA | Autopilot',
     desc: 'Cómo construimos el sistema detrás del call center de Laboratorio Biorossi: lectura de órdenes médicas con IA, cruce con GLYMS, reglas por sede y Chatwoot.',
     label: 'Caso real · En producción',

@@ -9,8 +9,8 @@ const corta = (a, b, desde = 0) => { const i = vieja.indexOf(a, desde), j = viej
 // <head> hasta antes del <style>, con título y descripción nuevos
 let [h0, h1] = corta('<!doctype html>', '<style>');
 let head = vieja.slice(h0, h1)
-  .replace(/<title>[^<]*<\/title>/, '<title>Agente de WhatsApp que toma pedidos, cobra y avisa · Autopilot</title>')
-  .replace(/(<meta name="description" content=")[^"]*/, '$1Un agente en el WhatsApp de tu negocio: contesta con tus precios, arma el pedido, lo cobra con Mercado Pago y lo deja cargado. Desde USD 69 por mes, sin permanencia.')
+  .replace(/<title>[^<]*<\/title>/, '<title>Agente de WhatsApp con IA para tu negocio · Autopilot</title>')
+  .replace(/(<meta name="description" content=")[^"]*/, '$1Un agente de IA en el WhatsApp de tu negocio: contesta, toma pedidos y turnos, cobra y le pasa a tu equipo la charla armada. Atiende 6.500 conversaciones por mes en Laboratorio Biorossi. Pedí tu demo armada con tu negocio.')
   .replace(/<meta name="theme-color" content="[^"]*"/, '<meta name="theme-color" content="#ffffff"');
 // chat de la web: estilos, html y script
 const [w0, w1] = corta('/* CHAT WIDGET */', '/* SERVICES STRIP */');
