@@ -305,6 +305,10 @@ const CSS = `<style>
 // ---------- escenas del celular ----------
 const lista = rows => '<div class="lst">' + rows.map(([a, b]) => `<div><span>${a}</span><span>${b}</span></div>`).join('') + '</div>';
 const ESC = [
+  { tab: 'Laboratorio', nombre: 'Laboratorio', ini: 'L', f1: ['Orden leída', '4 estudios', 'con su código del sistema del laboratorio'], f2: ['Derivada a sede Centro', 'Caso armado', 'orden, cobertura y consulta'],
+    seq: [[500, 'out', 'Hola, ¿me cubren estos análisis? Les mando la orden'], [900, 'out', '<div style="background:#fff;border-radius:6px;padding:8px;font-size:.72rem;line-height:1.35;color:#444"><b>Dr. M. Pérez</b> · MN 84.112<br>Paciente: Laura G. · OSDE 210<br>Rp/ Hemograma · Glucemia · TSH · Perfil lipídico</div>'],
+      [700, 'tip'], [1800, 'in', '¡Hola Laura! Leí tu orden: hemograma, glucemia, TSH y perfil lipídico. Con OSDE 210 están cubiertos. ¿A qué sede te queda más cómodo ir?'],
+      [1600, 'out', 'Centro. ¿Puedo ir el sábado?'], [700, 'tip'], [1300, 'in', 'Te paso con Marina de sede Centro para el horario. Ya tiene tu orden cargada 👍'], [900, 'f1'], [1300, 'f2']] },
   { tab: 'Pizzería', nombre: 'Pizzería La Esquina', ini: 'P', f1: ['Pedido confirmado', '$26.400', 'Mercado Pago · acreditado'], f2: ['Cocina avisada', '2 Muzzarella + Coca', 'sale para Caseros · 40 min'],
     seq: [[500, 'out', 'Hola! ¿Tienen muzza? ¿Hacen envío a Caseros?'], [700, 'tip'], [1500, 'in', '¡Hola! Sí 🍕 La Muzzarella grande sale $10.900. A Caseros el envío es $1.500 y tarda unos 40 min. ¿Te armo el pedido?'],
       [1600, 'out', 'Dale, 2 muzza y una coca 1,5 L'], [700, 'tip'], [1500, 'in', 'Sumé todo:' + lista([['2 Muzzarella', '$21.800'], ['Coca-Cola 1,5 L', '$3.100'], ['Envío a Caseros', '$1.500'], ['Total', '$26.400']]) + '¿Mercado Pago o efectivo?'],
@@ -312,10 +316,6 @@ const ESC = [
   { tab: 'Estética', nombre: 'Estudio Bruma', ini: 'B', f1: ['Consulta registrada', 'Caro · alisado', 'pelo largo · prefiere sábado'], f2: ['Sofi avisada', 'Consulta armada', 'para coordinar día y hora'],
     seq: [[500, 'out', 'Hola! ¿Cuánto sale el alisado? Tengo el pelo largo'], [700, 'tip'], [1500, 'in', '¡Hola! Para pelo largo arranca en $45.000 y lleva unas 3 horas. ¿Me decís tu nombre así Sofi coordina el día con vos?'],
       [1600, 'out', 'Caro. Si puede ser un sábado mejor'], [700, 'tip'], [1300, 'in', 'Gracias, Caro 😊 Ya le paso tu consulta a Sofi para ver el sábado.'], [900, 'f1'], [1300, 'f2']] },
-  { tab: 'Laboratorio', nombre: 'Laboratorio', ini: 'L', f1: ['Orden leída', '4 estudios', 'con su código del sistema del laboratorio'], f2: ['Derivada a sede Centro', 'Caso armado', 'orden, cobertura y consulta'],
-    seq: [[500, 'out', 'Hola, ¿me cubren estos análisis? Les mando la orden'], [900, 'out', '<div style="background:#fff;border-radius:6px;padding:8px;font-size:.72rem;line-height:1.35;color:#444"><b>Dr. M. Pérez</b> · MN 84.112<br>Paciente: Laura G. · OSDE 210<br>Rp/ Hemograma · Glucemia · TSH · Perfil lipídico</div>'],
-      [700, 'tip'], [1800, 'in', '¡Hola Laura! Leí tu orden: hemograma, glucemia, TSH y perfil lipídico. Con OSDE 210 están cubiertos. ¿A qué sede te queda más cómodo ir?'],
-      [1600, 'out', 'Centro. ¿Puedo ir el sábado?'], [700, 'tip'], [1300, 'in', 'Te paso con Marina de sede Centro para el horario. Ya tiene tu orden cargada 👍'], [900, 'f1'], [1300, 'f2']] },
   { tab: 'Comercio', nombre: 'Ferretería Ramos', ini: 'R', f1: ['Cliente registrado', 'Mayorista · 10 u.', 'bordeadora Gamma 1000W'], f2: ['Lucas avisado', 'Pedido armado', 'para cotizar por cantidad'],
     seq: [[500, 'out', '¿Tienen la bordeadora Gamma 1000W? ¿Qué precio?'], [700, 'tip'], [1500, 'in', 'Sí, quedan 6 en el depósito. Sale $89.900 en efectivo o en 3 cuotas sin interés.'],
       [1600, 'out', 'Necesito 10 para mi local, ¿hacen precio por cantidad?'], [700, 'tip'], [1300, 'in', 'Por cantidad te atiende Lucas, de mayoristas. Ya le paso tu pedido 👍'], [900, 'f1'], [1300, 'f2']] },
@@ -400,7 +400,7 @@ const FOOTER = `  <footer><div class="wrap foot">
 const STAGE = nota => `      <div class="stage">
         <div class="iphone"><div class="scr">
           <div class="sbar"><span>21:02</span><span>●●● 5G</span></div>
-          <div class="wah"><div class="av" id="wav">P</div><div><b id="wnom">Pizzería La Esquina</b><span id="wst">en línea</span></div></div>
+          <div class="wah"><div class="av" id="wav">L</div><div><b id="wnom">Laboratorio</b><span id="wst">en línea</span></div></div>
           <div class="cht" id="cht"></div>
           <div class="wai"><div>Mensaje</div><i></i></div>
         </div></div>
