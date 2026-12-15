@@ -110,7 +110,7 @@ const ESC_AG = [
       [1600, 'out', 'Necesito 10 para mi local, ¿hacen precio por cantidad?'], [700, 'tip'], [1300, 'in', 'Por cantidad te atiende Lucas, de mayoristas. Ya le paso tu pedido 👍'], [900, 'f1'], [1300, 'f2']] },
 ];
 const agente = pagina({
-  p: '/agente-whatsapp/', title: 'Agente de WhatsApp con IA para pymes, desde USD 69 por mes | Autopilot',
+  p: '/agente-whatsapp/', title: 'Agente de WhatsApp con IA para pymes, desde USD 99 por mes | Autopilot',
   desc: 'Agente de WhatsApp con IA para negocios de Argentina: contesta con tus precios, arma el pedido, lo cobra con Mercado Pago y lo deja cargado. Probalo 7 días gratis.',
   sticky: `<a class="btn btn-main sticky-cta" href="${regAg}">Probalo 7 días gratis</a>`,
   scripts: `<script>(function(){ ${H.PLAYER(ESC_AG)} })();</script>`,
@@ -154,7 +154,7 @@ const agente = pagina({
 
     <section><div class="wrap">
       <div class="band reveal">
-        <div><p>Plan Inicial</p><div class="num">USD 69 <small>/ mes</small></div><p style="margin-top:8px">Con turnos y cobros, Negocio a USD 149. <a href="/precios/" style="color:#fff;text-decoration:underline">Ver planes</a></p></div>
+        <div><p>Plan Inicial</p><div class="num">USD 99 <small>/ mes</small></div><p style="margin-top:8px">Con pedidos, turnos con Google Calendar y cobros con Mercado Pago: Negocio a USD 179 (promo USD 119 los primeros 3 meses para los primeros 10 clientes). <a href="/precios/" style="color:#fff;text-decoration:underline">Ver planes</a></p></div>
         <ul><li>${check}<span>7 días gratis, sin tarjeta para empezar</span></li><li>${check}<span>Te ayudamos por WhatsApp a dejarlo andando</span></li><li>${check}<span>Sin permanencia: cancelás cuando quieras</span></li><li>${check}<span>La integración con tu sistema se cotiza aparte</span></li></ul>
         <a class="btn btn-lima" href="${regAg}">Crear mi cuenta gratis ${flecha}</a>
       </div>
@@ -167,7 +167,7 @@ const agente = pagina({
         ['¿Qué pasa si no entiende algo?', 'Le pasa la charla a una persona de tu equipo, con el pedido o la consulta ya armados. No inventa.'],
         ['¿De dónde saca los precios?', 'De tu carta o lista de precios, que cargás al empezar (te ayudamos) y podés cambiar cuando quieras. Si tenés un sistema, se puede conectar: eso se cotiza aparte.'],
         ['¿Cobra de verdad?', 'Sí: manda el link de Mercado Pago de tu cuenta y el pedido queda confirmado. También acepta efectivo o transferencia, según cómo trabajes.'],
-        ['¿Qué pasa después de los 7 días?', 'Si te sirve, elegís un plan desde USD 69 por mes. Si no, no pagás nada.'],
+        ['¿Qué pasa después de los 7 días?', 'Si te sirve, elegís un plan desde USD 99 por mes. Si no, no pagás nada.'],
       ])}
     </div></section>
 

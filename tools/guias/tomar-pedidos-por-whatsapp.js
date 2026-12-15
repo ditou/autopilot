@@ -7,7 +7,7 @@ module.exports = {
   h1: 'Cómo tomar pedidos por WhatsApp sin perder mensajes ni plata',
   lead: 'Para tomar pedidos por WhatsApp sin perder ventas en hora pico necesitás tres cosas: una lista de precios clara que el cliente entienda rápido, un mensaje fijo para pedir dirección y pago, y confirmar cada cobro antes de mandar el pedido a cocina o depósito.',
   date: '2026-11-19',
-  updated: '2026-12-09',
+  updated: '2026-12-15',
   sections: [
     {
       h2: 'Cómo organizar WhatsApp para tomar pedidos desde hoy',
@@ -113,7 +113,7 @@ module.exports = {
       body: `<p>Automatizar no es poner un bot viejo con menú del 1 al 9 que cuando el cliente escribe "dos de muzza y una coca grande" se traba y responde "opción inválida". Esos menús rígidos espantan al que quiere comprar rápido.</p>
 <p>Un <a href="/agente-whatsapp/">agente de WhatsApp que toma pedidos y cobra</a> conversa de forma natural: entiende lo que escribe la gente, contesta con los precios reales de tu negocio, responde dudas ("¿llegan hasta Santos Lugares?"), arma el pedido, lo cobra con link de Mercado Pago y deja todo cargado. Y si escribe un cliente mayorista pidiendo precio por veinte cajones o hay un reclamo, deriva la charla a una persona de tu equipo.</p>
 <p>Hacé una cuenta rápida: si en tu pizzería o rotisería el pedido promedio es de $20.000 y entre viernes y sábado perdés tres ventas por fin de semana porque tardaste media hora en contestar, son $240.000 por mes que quedan en la calle. Lo mismo en una distribuidora donde alguien dedica tres horas diarias a copiar mensajes y revisar transferencias.</p>
-<p>Podés ver los <a href="/precios/">planes y precios del agente de WhatsApp</a> según tu operación: el plan Inicial (USD 69/mes) cubre un local que contesta consultas y toma pedidos; el plan Negocio (USD 149/mes) suma cobros con link de Mercado Pago, turnos y seguimiento; y el plan Pro (USD 399/mes) aplica para varias sucursales o integración con tu sistema (cotizada aparte). Tenés 7 días de prueba gratis con soporte por WhatsApp.</p>
+<p>Podés ver los <a href="/precios/">planes y precios del agente de WhatsApp</a> según tu operación: el plan Inicial (USD 99/mes) cubre un local que contesta consultas, precios y catálogo, escucha audios y lee fotos y pasa los datos a una persona; el plan Negocio (USD 179/mes, con promo de lanzamiento a USD 119 los primeros 3 meses para los primeros 10 clientes) suma pedidos y cobros con Mercado Pago, turnos con Google Calendar, seguimiento y reseñas; y el plan Pro (USD 399/mes) aplica para varias sucursales, CRM e integraciones (la integración con tu sistema se cotiza aparte). Tenés 7 días de prueba gratis con soporte por WhatsApp.</p>
 <p>Si en tu distribuidora recibís órdenes en PDF o fotos de listas a mano para cargar en tu sistema, mirá nuestros servicios de <a href="/servicios/automatizacion-whatsapp/">automatización de WhatsApp a medida</a> e <a href="/servicios/integracion-de-sistemas/">integración de sistemas</a>.</p>`
     },
     {

@@ -7,6 +7,7 @@ module.exports = {
   h1: 'Cómo tomar pedidos por WhatsApp en una distribuidora sin frenar el depósito',
   lead: 'Para tomar pedidos por WhatsApp en una distribuidora sin trabar el depósito necesitás aplicar las reglas reales del negocio desde el primer mensaje: la lista de precios de cada cliente, el stock disponible, el mínimo de compra, su cuenta corriente y el día de reparto de su zona. Ordenar esos datos en WhatsApp Business frena el desorden inicial, y cuando el volumen crece, un agente con IA conectado a tu sistema arma la nota de pedido solo y deriva al vendedor únicamente los casos especiales.',
   date: '2026-12-07',
+  updated: '2026-12-15',
   sections: [
     {
       h2: 'Por qué tomar pedidos mayoristas por WhatsApp es distinto a un comercio',
@@ -106,7 +107,7 @@ module.exports = {
     {
       h2: 'Cuándo conviene automatizar y cuándo todavía no',
       body: `<p>Automatizar la toma de pedidos por WhatsApp en una distribuidora rinde cuando los vendedores pasan más tiempo transcribiendo audios y copiando códigos que abriendo cuentas nuevas, o cuando el depósito se frena porque llegan pedidos con precios viejos, mercadería sin stock o clientes bloqueados por saldo.</p>
-<p>En Autopilot los planes del agente de WhatsApp están en dólares por mes: <strong>Inicial (USD 69/mes)</strong> para un local que contesta consultas y toma pedidos, <strong>Negocio (USD 149/mes)</strong> que suma cobros con link de Mercado Pago, turnos y seguimiento, y <strong>Pro (USD 399/mes)</strong> pensado para operaciones con varias sucursales o integración con tu sistema. Con pago anual tenés 2 meses gratis y podés probarlo 7 días gratis con soporte por WhatsApp. La integración específica con el sistema de gestión de tu distribuidora se cotiza aparte según la herramienta que uses.</p>
+<p>En Autopilot los planes del agente de WhatsApp están en dólares por mes: <strong>Inicial (USD 99/mes)</strong> para un local que contesta consultas, precios y catálogo, escucha audios y lee fotos y pasa los datos a una persona; <strong>Negocio (USD 179/mes — promo USD 119 los primeros 3 meses para los primeros 10 clientes)</strong> que suma pedidos y cobros con Mercado Pago, turnos con Google Calendar, seguimiento y reseñas; y <strong>Pro (USD 399/mes)</strong> pensado para operaciones con varias sucursales, CRM e integraciones. Con pago anual pagás 10 meses y usás 12, y podés probarlo 7 días gratis con soporte por WhatsApp. La integración específica con el sistema de gestión de tu distribuidora se cotiza aparte según la herramienta que uses.</p>
 <p>Ahora bien, hay casos donde <strong>no conviene automatizar todavía</strong> y es mejor seguir con WhatsApp Business ordenado a mano:</p>
 <ul class="list">
 <li><strong>Cartera chica de clientes:</strong> si recibís pocos pedidos por semana y un vendedor o vos mismo contestan todo sin atrasarse, el orden manual con respuestas rápidas alcanza.</li>

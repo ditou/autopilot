@@ -7,12 +7,12 @@ module.exports = {
   h1: 'Cuánto cuesta un bot de WhatsApp para un negocio en Argentina en 2026',
   lead: 'Para una pyme argentina en 2026, poner a andar un bot o agente de WhatsApp cuesta desde 0 pesos si usás las respuestas rápidas de la app gratuita, entre 50 y 400 dólares por mes con un servicio listo para atender y cobrar, o varios miles de dólares si mandás a programar un desarrollo a medida.',
   date: '2026-11-19',
-  updated: '2026-12-09',
+  updated: '2026-12-15',
   sections: [
     {
       h2: '¿Cuánto cuesta un bot de WhatsApp hoy en Argentina?',
       body: `<p>Si estás averiguando <strong>cuánto cuesta un bot de WhatsApp</strong> para tu local, consultorio o distribuidora, lo primero que tenés que saber es que el precio varía según el tipo de herramienta. En el mercado argentino hoy convivís con tres opciones: la aplicación gratuita que bajás en el teléfono, las plataformas mensuales ya armadas y los desarrollos hechos de cero por un programador.</p>
-<p>Un comercio de barrio con poco volumen, como una pizzería en Caseros que recibe quince pedidos un viernes a la noche, se arregla bien con la app gratis sin gastar un peso. En cambio, una distribuidora de repuestos que recibe doscientas consultas por día con listas de precios que cambian toda la semana necesita un sistema conectado a su stock. Ahí el abanico va desde abonos mensuales de entre 69 y 399 dólares hasta proyectos a medida con una inversión inicial fuerte.</p>
+<p>Un comercio de barrio con poco volumen, como una pizzería en Caseros que recibe quince pedidos un viernes a la noche, se arregla bien con la app gratis sin gastar un peso. En cambio, una distribuidora de repuestos que recibe doscientas consultas por día con listas de precios que cambian toda la semana necesita un sistema conectado a su stock. Ahí el abanico va desde abonos mensuales de entre 99 y 399 dólares hasta proyectos a medida con una inversión inicial fuerte.</p>
 <p>Además del abono mensual, tenés que mirar dos costos que muchas veces aparecen recién en la letra chica: los cargos por conversación de la línea oficial de Meta y el trabajo técnico para conectar el WhatsApp con tu planilla o sistema de gestión.</p>`
     },
     {
@@ -64,7 +64,7 @@ module.exports = {
     <tr>
       <td><strong>Agente con IA llave en mano</strong></td>
       <td>Incluido o setup bajo</td>
-      <td>USD 69 a USD 399 (integración aparte si aplica)</td>
+      <td>USD 99 a USD 399 (integración aparte si aplica)</td>
       <td>Entiende lenguaje natural, contesta precios reales, arma pedidos, da turnos y cobra con link.</td>
     </tr>
     <tr>
@@ -82,11 +82,11 @@ module.exports = {
       body: `<p>Para bajar los números a tierra con un ejemplo concreto de Argentina, en Autopilot ofrecemos un <a href="/agente-whatsapp/">agente de WhatsApp para negocios</a> que contesta con los precios reales de tu comercio, entiende lo que escribe la gente, arma el pedido, lo cobra con link de Mercado Pago, da turnos y deja todo cargado. También deriva la conversación a una persona cuando hace falta, por ejemplo en una venta mayorista.</p>
 <p>Nuestros planes mensuales son públicos y podés revisarlos al detalle en la <a href="/precios/">página de precios de Autopilot</a>:</p>
 <ul class="list">
-  <li><strong>Plan Inicial (USD 69 por mes):</strong> pensado para un local que contesta consultas frecuentes y toma pedidos todos los días sin depender de que alguien mire el teléfono.</li>
-  <li><strong>Plan Negocio (USD 149 por mes):</strong> suma dación de turnos, cobros automáticos con link de Mercado Pago y seguimiento de clientes.</li>
-  <li><strong>Plan Pro (USD 399 por mes):</strong> para empresas con varias sucursales o que necesitan integración con su propio sistema de gestión.</li>
+  <li><strong>Plan Inicial (USD 99 por mes):</strong> pensado para un local que contesta consultas, precios y catálogo, escucha audios, lee fotos, toma los datos y pasa a una persona (2.000 respuestas, ~500 conversaciones).</li>
+  <li><strong>Plan Negocio (USD 179 por mes — promo de lanzamiento: USD 119 los primeros 3 meses para los primeros 10 clientes):</strong> suma turnos con recordatorio y Google Calendar, pedidos y cobros con Mercado Pago, seguimiento al que no cerró, reseñas de Google y resumen diario (4.000 respuestas, ~1.000 conversaciones).</li>
+  <li><strong>Plan Pro (USD 399 por mes):</strong> para empresas con varias sucursales, CRM e integraciones (12.000 respuestas, ~3.000 conversaciones).</li>
 </ul>
-<p>Todos los planes incluyen una prueba de 7 días gratis con soporte por WhatsApp, y con el pago anual tenés 2 meses gratis. La <a href="/servicios/integracion-de-sistemas/">integración con el sistema de tu negocio</a> se cotiza aparte según qué software uses, igual que los desarrollos especiales de <a href="/servicios/automatizacion-whatsapp/">automatización de WhatsApp a medida</a>.</p>`
+<p>Para consultorios, centros médicos y laboratorios también hay planes de <strong>Salud y Laboratorios</strong> desde USD 150 por mes (con lectura de órdenes médicas incluida y 30 días con tu WhatsApp real sin costo de puesta en marcha). Todos los planes incluyen 7 días de prueba gratis con soporte por WhatsApp, y con el pago anual pagás 10 meses y usás 12. La <a href="/servicios/integracion-de-sistemas/">integración con el sistema de tu negocio</a> se cotiza aparte según qué software uses, igual que los desarrollos especiales de <a href="/servicios/automatizacion-whatsapp/">automatización de WhatsApp a medida</a>.</p>`
     },
     {
       h2: '¿Qué preguntar antes de contratar un proveedor?',
@@ -113,7 +113,7 @@ module.exports = {
   faq: [
     [
       '¿Cuánto cuesta un bot de WhatsApp por mes en Argentina?',
-      'En 2026 un servicio comercial va desde unos 30 dólares mensuales en plataformas de botones armadas por vos mismo hasta entre 69 y 399 dólares por mes en agentes con inteligencia artificial que toman pedidos, dan turnos y cobran. En Autopilot los planes son de 69, 149 y 399 dólares al mes con 7 días de prueba gratis.'
+      'En 2026 un servicio comercial va desde unos 30 dólares mensuales en plataformas de botones armadas por vos mismo hasta entre 99 y 399 dólares por mes en agentes con inteligencia artificial que toman pedidos, dan turnos y cobran. En Autopilot los planes son de 99, 179 (promo de lanzamiento a USD 119 los primeros 3 meses para los primeros 10 clientes) y 399 dólares al mes, con 7 días de prueba gratis.'
     ],
     [
       '¿WhatsApp cobra aparte por cada conversación del bot?',

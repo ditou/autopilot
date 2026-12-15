@@ -1,5 +1,5 @@
 const fs = require('fs'), path = require('path');
-const ROOT = 'F:/autopilot/web', SITE = 'https://autopilot.com.ar';
+const ROOT = path.resolve(__dirname, '..'), SITE = 'https://autopilot.com.ar';
 const WA = 'https://wa.me/5491157676283?text=' + encodeURIComponent('Hola, quiero ver si puedo automatizar un proceso con Autopilot.');
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const strip = s => s.replace(/<[^>]+>/g, '');
@@ -265,7 +265,7 @@ const pages = [
         'No usamos los datos de los pacientes para publicidad ni los compartimos con terceros fuera de lo necesario para prestar el servicio.',
         'Firmamos con el laboratorio un acuerdo de confidencialidad y tratamiento de datos. Al terminar el servicio, devolvemos o borramos la información.',
       ])}<p>Más detalle en la <a href="/privacidad/">política de privacidad</a>.</p>` },
-      { h2: 'Cuánto cuesta', body: `<p>Desde <strong>USD 150 por mes</strong>, según el volumen de consultas, sin permanencia: hasta 500 conversaciones USD 150; 1.000, USD 250; 2.000, USD 450; 4.000, USD 800. Incluye el agente de WhatsApp, la <a href="/guias/lectura-de-ordenes-medicas-con-ia/">lectura de órdenes médicas</a> y la bandeja para tu equipo con la ficha del paciente. La integración con el sistema del laboratorio (GLYMS, NEXTLAB u otro) se cotiza aparte.</p>` },
+      { h2: 'Cuánto cuesta', body: `<p>Desde <strong>USD 150 por mes</strong>, según el volumen de consultas, sin permanencia: ~500 conversaciones USD 150; ~1.000, USD 250; ~2.000, USD 450; ~4.000, USD 800. Incluye todo lo del plan Negocio, la <a href="/guias/lectura-de-ordenes-medicas-con-ia/">lectura de la foto o el PDF de la orden médica</a>, la bandeja para tu equipo con la ficha del paciente y lo dejamos andando nosotros. <strong>30 días con tu WhatsApp real sin costo de puesta en marcha</strong>: si no te ahorra trabajo, el primer mes no lo pagás. La integración con el sistema del laboratorio (GLYMS, NEXTLAB u otro) se cotiza aparte.</p>` },
       { h2: 'Guías para profundizar', body: list([
         '<a href="/guias/lectura-de-ordenes-medicas-con-ia/">Lectura de órdenes médicas con IA: cómo funciona</a>',
       ]) },
@@ -378,24 +378,73 @@ const pages = [
 
 const waLink = text => 'https://wa.me/5491157676283?text=' + encodeURIComponent(text);
 const plans = [
-  ['Inicial', 69, 'Un local que contesta consultas y toma pedidos'],
-  ['Negocio', 149, 'Tu local con turnos, cobros y seguimiento'],
-  ['Pro', 399, 'Varias sucursales o integración con tu sistema'],
+  {
+    name: 'Inicial', price: 99,
+    audience: 'Para contestar consultas, escuchar audios, leer fotos y pasar a una persona.',
+    items: [
+      'Contesta consultas, precios y catálogo',
+      'Escucha audios y lee fotos',
+      'Toma los datos y pasa a una persona',
+      '2.000 respuestas (~500 conversaciones)',
+      '200 min de audio y 300 fotos',
+      '1 número · 1 agente · 2 usuarios',
+    ],
+  },
+  {
+    name: 'Negocio', price: 179, featured: true,
+    promo: 'Promo lanzamiento: USD 119/mes los primeros 3 meses para los primeros 10 clientes.',
+    audience: 'Para dar turnos, tomar pedidos, cobrar con Mercado Pago y hacer seguimiento.',
+    items: [
+      'Todo lo de Inicial',
+      'Turnos con recordatorio y Google Calendar',
+      'Pedidos y cobros con Mercado Pago',
+      'Seguimiento al que no cerró',
+      'Reseñas de Google, resumen diario y resultados',
+      '4.000 respuestas (~1.000 conversaciones)',
+      '500 min de audio y 1.000 fotos',
+      '3 números · 3 agentes · 5 usuarios',
+    ],
+  },
+  {
+    name: 'Pro', price: 399,
+    audience: 'Para varias sucursales, CRM e integraciones.',
+    items: [
+      'Todo lo de Negocio',
+      'CRM e integraciones',
+      'Varias sucursales',
+      '12.000 respuestas (~3.000 conversaciones)',
+      '1.500 min de audio y 3.000 fotos',
+      '10 números · 10 agentes · 15 usuarios',
+    ],
+  },
+];
+const saludPlans = [
+  ['~500 conversaciones', 150],
+  ['~1.000 conversaciones', 250],
+  ['~2.000 conversaciones', 450],
+  ['~4.000 conversaciones', 800],
 ];
 
 pages.push(
   {
     path: '/precios/', short: 'Precios', title: 'Precios del agente de WhatsApp en USD | Autopilot',
-    desc: 'Inicial USD 69, Negocio USD 149 y Pro USD 399 por mes. Pago anual con 2 meses gratis. La integración con tu sistema se cotiza aparte.',
+    desc: 'Inicial USD 99, Negocio USD 179 (promo USD 119 los primeros 3 meses) y Pro USD 399 por mes. Salud y Laboratorios desde USD 150. 7 días gratis y 2 meses gratis con pago anual.',
     label: 'Planes del agente de WhatsApp', h1: 'Elegí el plan para tu negocio',
-    lead: 'Precios en USD. Arrancamos con un piloto acompañado para definir el recorrido que vas a usar.',
-    schema: service('Planes del agente de WhatsApp', 'Abonos mensuales o anuales.', { offers: plans.map(([name, price]) => ({ '@type': 'Offer', name, price: String(price), priceCurrency: 'USD' })) }),
+    lead: 'Precios en USD, sin permanencia y con 7 días de prueba gratis. Con pago anual pagás 10 meses y usás 12.',
+    schema: service('Planes del agente de WhatsApp', 'Abonos mensuales o anuales en USD para negocios y para Salud y Laboratorios.', {
+      offers: [
+        ...plans.map(p => ({ '@type': 'Offer', name: p.name, price: String(p.price), priceCurrency: 'USD' })),
+        ...saludPlans.map(([vol, price]) => ({ '@type': 'Offer', name: `Salud y Laboratorios (${vol})`, price: String(price), priceCurrency: 'USD' })),
+      ],
+    }),
     waText: 'Hola, quiero ver el agente de WhatsApp', ctaLabel: 'Consultar por WhatsApp',
-    styles: '.billing{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}.billing button{cursor:pointer;font:inherit;background:transparent}.billing button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}.pricing-grid{align-items:center;grid-template-columns:1fr 1.12fr 1fr}.plan-featured{border:2px solid var(--accent);padding:32px 24px}.card .plan-price{font-family:Syne,sans-serif;font-size:2rem;color:var(--white);margin:22px 0 8px}.plan-featured .plan-price{font-size:2.3rem}.plan-price small{font:400 1rem "DM Sans",sans-serif}.card .plan-note{font-size:.8rem;margin-top:12px}.card .plan-saving{color:var(--accent);margin:12px 0}.plan .btn{margin-top:20px}.plan-featured .num{font-size:.9rem}@media(max-width:800px){.pricing-grid{grid-template-columns:1fr}}',
+    trialUrl: 'https://app.autopilot.com.ar/registro.html?utm_source=web&amp;utm_content=precios',
+    styles: '.billing{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}.billing button{cursor:pointer;font:inherit;background:transparent}.billing button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}.pricing-grid{align-items:stretch;grid-template-columns:1fr 1.12fr 1fr}.plan{display:flex;flex-direction:column}.plan-featured{border:2px solid var(--accent);padding:32px 24px}.card .plan-price{font-family:Syne,sans-serif;font-size:2rem;color:var(--white);margin:20px 0 6px}.plan-featured .plan-price{font-size:2.3rem}.plan-price small{font:400 1rem "DM Sans",sans-serif}.card .plan-promo{background:var(--lima2);color:var(--lima-ink);border-radius:10px;padding:8px 12px;font-size:.86rem;font-weight:600;margin:10px 0 4px}.card .plan-saving{color:var(--accent);font-weight:600;margin:8px 0}.plan-list{list-style:none;margin:18px 0 22px;padding:0;flex:1}.plan-list li{position:relative;padding:6px 0 6px 22px;font-size:.92rem;color:var(--ink2);border-bottom:1px solid var(--line)}.plan-list li:last-child{border-bottom:0}.plan-list li::before{content:"✓";position:absolute;left:0;top:6px;color:var(--verde);font-weight:700}.plan .btn{margin-top:auto;justify-content:center}.card .plan-note{font-size:.8rem;margin-top:12px;color:var(--gray)}.plan-featured .num{font-size:.9rem;color:var(--verde);font-weight:700}.salud-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0}.salud-card{border:1px solid var(--line);border-radius:18px;padding:22px;background:#fff}.salud-card .plan-price{font-family:Syne,sans-serif;font-size:1.75rem;color:var(--white);margin:6px 0 4px}.salud-badge{background:var(--lima2);color:var(--lima-ink);border-radius:12px;padding:12px 16px;font-weight:600;margin:18px 0;max-width:66ch}.extras-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}@media(max-width:900px){.pricing-grid,.salud-grid,.extras-grid{grid-template-columns:1fr}}',
     sections: [
-      { h2: 'Mensual o anual', body: `<p>Con el pago anual tenés 2 meses gratis: pagás 10 meses y usás 12.</p><div class="billing" role="group" aria-label="Período de facturación"><button type="button" class="btn-ghost" data-billing="monthly" aria-pressed="true">Mensual</button><button type="button" class="btn-ghost" data-billing="annual" aria-pressed="false">Anual · 2 meses gratis</button></div><p><a href="/turnos-por-whatsapp/">Turnos</a> y cobros con Mercado Pago desde Negocio.</p><div class="grid pricing-grid">${plans.map(([name, price, audience]) => `<article class="card plan${name === 'Negocio' ? ' plan-featured' : ''}">${name === 'Negocio' ? '<span class="num">El más elegido</span>' : ''}<h3>${name}</h3><p>${audience}</p><div aria-live="polite" aria-atomic="true"><p class="plan-price" data-monthly="${price}">USD ${price}<small> / mes</small></p><p class="plan-saving" hidden>Ahorrás USD ${price * 2} por año.</p></div><a class="btn" data-plan="${name}" href="${waLink('Hola, quiero elegir el plan ' + name + ' con pago mensual')}" target="_blank" rel="noopener noreferrer">Elegir ${name}</a><p class="plan-note">Sin permanencia. Cancelás cuando quieras.</p></article>`).join('')}</div>` },
-      { h2: 'La conexión con tu sistema', body: '<p>La integración con el sistema del negocio se cotiza aparte en todos los planes, incluido Pro. Definimos el alcance antes de empezar.</p><p><a href="/agente-whatsapp/">Mirá qué hace el agente de WhatsApp →</a></p>' },
-      { h2: '¿Tenés un laboratorio?', body: '<p>Plan para laboratorios desde <strong>USD 150 por mes</strong>, con la lectura de órdenes médicas incluida, según el volumen de conversaciones (500, 1.000, 2.000 o 4.000 por mes). <a href="/rubros/laboratorios/">Ver cómo funciona y los precios →</a> · <a href="https://app.autopilot.com.ar/laboratorios-probar.html?utm_source=web&utm_content=precios">Armá la demo con tu laboratorio →</a></p>' },
+      { h2: 'Mensual o anual', body: `<p>Con el pago anual tenés 2 meses gratis: pagás 10 meses y usás 12. Todos los planes tienen <strong>7 días de prueba gratis</strong>.</p><div class="billing" role="group" aria-label="Período de facturación"><button type="button" class="btn-ghost" data-billing="monthly" aria-pressed="true">Mensual</button><button type="button" class="btn-ghost" data-billing="annual" aria-pressed="false">Anual · 2 meses gratis</button></div><p><a href="/turnos-por-whatsapp/">Turnos con Google Calendar</a> y cobros con Mercado Pago incluidos desde el plan Negocio.</p><div class="grid pricing-grid">${plans.map(p => `<article class="card plan${p.featured ? ' plan-featured' : ''}">${p.featured ? '<span class="num">El más elegido</span>' : ''}<h3>${p.name}</h3><p>${p.audience}</p><div aria-live="polite" aria-atomic="true"><p class="plan-price" data-monthly="${p.price}">USD ${p.price}<small> / mes</small></p>${p.promo ? `<p class="plan-promo">${p.promo}</p>` : ''}<p class="plan-saving" hidden>Pagás 10 meses y usás 12: ahorrás USD ${p.price * 2} por año.</p></div><ul class="plan-list">${p.items.map(i => `<li>${i}</li>`).join('')}</ul><a class="btn" data-plan="${p.name}" href="${waLink('Hola, quiero elegir el plan ' + p.name + ' con pago mensual')}" target="_blank" rel="noopener noreferrer">Elegir ${p.name}</a><p class="plan-note">Sin permanencia. Cancelás cuando quieras.</p></article>`).join('')}</div>` },
+      { h2: 'Salud y Laboratorios', body: `<p>Para consultorios, centros médicos y laboratorios de análisis clínicos. Incluye <strong>todo lo del plan Negocio</strong> + <strong>lectura de la foto o el PDF de la orden médica</strong> + <strong>lo dejamos andando nosotros</strong>.</p><p class="salud-badge">30 días con tu WhatsApp real sin costo de puesta en marcha: si no te ahorra trabajo, el primer mes no lo pagás.</p><div class="salud-grid">${saludPlans.map(([vol, price]) => `<article class="salud-card"><span class="num">${vol} / mes</span><p class="plan-price">USD ${price}<small> / mes</small></p><p><a href="${waLink('Hola, quiero consultar por el plan Salud y Laboratorios de USD ' + price + ' por mes (' + vol + ')')}" target="_blank" rel="noopener noreferrer">Consultar este plan →</a></p></article>`).join('')}</div><p><a href="/rubros/laboratorios/">Ver cómo funciona en laboratorios →</a> · <a href="https://app.autopilot.com.ar/laboratorios-probar.html?utm_source=web&utm_content=precios">Armá la demo con tu laboratorio →</a></p>` },
+      { h2: 'Extras y recargas', body: `<p>Si necesitás sumar capacidad sin cambiar de plan, agregás sólo lo que usás:</p><div class="extras-grid"><div class="card"><h3>Adicionales mensuales</h3><ul class="plan-list"><li><strong>Otra sucursal</strong> (1 número + 1 agente): <strong>USD 40 / mes</strong></li><li><strong>Usuario adicional:</strong> <strong>USD 5 / mes</strong></li><li><strong>Responde con voz:</strong> <strong>USD 20 / mes</strong></li></ul></div><div class="card"><h3>Recargas</h3><ul class="plan-list"><li><strong>1.000 respuestas:</strong> <strong>USD 25</strong></li><li><strong>5.000 respuestas:</strong> <strong>USD 110</strong></li><li><strong>Salud y Laboratorios (2.000 respuestas):</strong> <strong>USD 100</strong></li><li><strong>500 min de audio + 1.000 fotos:</strong> <strong>USD 29</strong></li><li><strong>Voz (6.000 créditos):</strong> <strong>USD 12</strong></li></ul></div></div>` },
+      { h2: 'La conexión con tu sistema', body: '<p>La integración con el sistema del negocio se cotiza aparte en todos los planes, incluidos Pro y Salud y Laboratorios. Definimos el alcance antes de empezar.</p><p><a href="/agente-whatsapp/">Mirá qué hace el agente de WhatsApp →</a></p>' },
       { h2: '¿Tenés un taller o hacés obras?', body: '<p><a href="/obras/">Obras y rentabilidad, USD 69 por mes →</a></p>' },
     ],
     script: `document.querySelectorAll('[data-billing]').forEach(button => button.addEventListener('click', () => {
@@ -403,7 +452,8 @@ pages.push(
       document.querySelectorAll('[data-billing]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
       document.querySelectorAll('[data-monthly]').forEach(item => {
         const monthly = Number(item.dataset.monthly);
-        item.innerHTML = 'USD ' + (annual ? monthly * 10 : monthly) + '<small> / ' + (annual ? 'año' : 'mes') + '</small>';
+        const amount = annual ? (monthly * 10).toLocaleString('es-AR') : String(monthly);
+        item.innerHTML = 'USD ' + amount + '<small> / ' + (annual ? 'año' : 'mes') + '</small>';
       });
       document.querySelectorAll('.plan-saving').forEach(item => { item.hidden = !annual; });
       document.querySelectorAll('[data-plan]').forEach(item => {
@@ -422,7 +472,7 @@ pages.push({
   label: 'Turnos por WhatsApp',
   h1: 'Turnos por WhatsApp sin que nadie tenga que contestar',
   lead: 'Tu cliente escribe "¿tenés algo el jueves a la tarde?" y el agente le ofrece los horarios libres, le reserva el que elige y, si trabajás con seña, le manda el link de pago. Todo en el mismo chat de WhatsApp.',
-  schema: service('Turnos por WhatsApp', 'Agente de WhatsApp con IA que agenda turnos, cobra señas con Mercado Pago, envía recordatorios y permite reprogramar o cancelar.', { offers: { '@type': 'Offer', name: 'Plan Negocio', price: '149', priceCurrency: 'USD' } }),
+  schema: service('Turnos por WhatsApp', 'Agente de WhatsApp con IA que agenda turnos, cobra señas con Mercado Pago, envía recordatorios y permite reprogramar o cancelar.', { offers: { '@type': 'Offer', name: 'Plan Negocio', price: '179', priceCurrency: 'USD' } }),
   sections: [
     { h2: 'Cómo funciona', body: `<div class="grid">${[
       card('01', 'Entiende lo que pide', 'Lee mensajes como "este jueves después de las 18" o "lo antes posible" y busca desde ese día en adelante.'),
@@ -437,8 +487,8 @@ pages.push({
       '<strong>Laboratorios:</strong> turnos de extracción por sede, junto con la <a href="/rubros/laboratorios/">lectura de órdenes médicas</a>.',
       '<strong>Inmobiliarias:</strong> visitas a propiedades y tasaciones, con la dirección y el horario confirmados.',
     ]) },
-    { h2: 'Qué se conecta', body: `<p>El agente usa la <strong>agenda del panel</strong>, donde ves y cargás los turnos. Si preferís seguir con <strong>Google Calendar</strong>, se sincroniza por USD 15 más por mes. Las señas se cobran con <strong>Mercado Pago</strong>. Cuando una consulta necesita una persona, pasa a tu equipo con la conversación completa en una bandeja compartida.</p>` },
-    { h2: 'Cuánto cuesta', body: `<p>Los turnos se suman al plan Inicial por <strong>USD 15 más por mes (USD 84 en total)</strong>. Si además querés cobrar la seña con Mercado Pago, el plan <strong>Negocio, USD 149 por mes</strong>, trae turnos y cobros incluidos. Sin permanencia y con <strong>7 días de prueba gratis</strong> con la agenda incluida (<a href="/precios/">ver planes</a>). Antes de prenderlo armamos con vos los servicios, horarios y reglas de tu agenda.</p>` },
+    { h2: 'Qué se conecta', body: `<p>El agente usa la <strong>agenda del panel</strong> y se sincroniza con <strong>Google Calendar</strong> sin costo extra dentro del plan Negocio. Las señas se cobran con <strong>Mercado Pago</strong>. Cuando una consulta necesita una persona, pasa a tu equipo con la conversación completa en una bandeja compartida.</p>` },
+    { h2: 'Cuánto cuesta', body: `<p>Los turnos vienen en el plan <strong>Negocio, USD 179 por mes</strong> (promo de lanzamiento: <strong>USD 119 los primeros 3 meses</strong> para los primeros 10 clientes), con recordatorios, sincronización con Google Calendar y cobro de señas con Mercado Pago incluidos. Sin permanencia, 2 meses gratis pagando el año y <strong>7 días de prueba gratis</strong> con la agenda incluida (<a href="/precios/">ver planes</a>). Si tenés un consultorio, centro médico o laboratorio y además necesitás leer órdenes médicas, mirá Salud y Laboratorios desde USD 150 por mes. Antes de prenderlo armamos con vos los servicios, horarios y reglas de tu agenda.</p>` },
     { h2: 'Para seguir leyendo', body: list([
       '<a href="/guias/cuanto-cuesta-un-bot-de-whatsapp/">Cuánto cuesta un bot de WhatsApp</a>',
       '<a href="/guias/whatsapp-business-o-agente-con-ia/">WhatsApp Business o agente con IA: cuál te conviene</a>',
@@ -465,7 +515,7 @@ const ALT = [
 ];
 const altRows = [
   ['Quién arma el bot', 'Tu equipo, con el constructor de la plataforma y su ayuda inicial', 'Nosotros, a partir de cómo atendés hoy'],
-  ['Precio', 'Plan mensual y, en general, costos por conversación o mensaje según el plan (ver su web)', 'Abono fijo en USD desde 69 por mes; la integración con tu sistema se cotiza aparte'],
+  ['Precio', 'Plan mensual y, en general, costos por conversación o mensaje según el plan (ver su web)', 'Abono fijo en USD desde 99 por mes; la integración con tu sistema se cotiza aparte'],
   ['Turnos y señas', 'Según el plan o con integraciones externas', 'Turnero propio con Google Calendar y seña con Mercado Pago (plan Negocio)'],
   ['Conexión con tu sistema', 'Con APIs o integraciones que arma tu equipo', 'La hacemos nosotros: ERP, sistema de laboratorio, planillas'],
   ['Soporte', 'Mesa de ayuda de la plataforma', 'Hablás con quien armó tu agente, por WhatsApp'],

@@ -7,6 +7,7 @@ module.exports = {
   h1: 'WhatsApp Business vs chatbot con IA: cuándo te alcanza la app gratis y cuándo dar el salto',
   lead: 'Al evaluar WhatsApp Business vs chatbot con IA para tu negocio, la diferencia es simple: la app gratuita te ordena el mostrador cuando atendés pocos chats a mano, el bot de menú con números suele trabar al cliente y un agente con IA entiende lo que la gente escribe, informa precios reales, cierra el pedido y lo cobra.',
   date: '2026-11-19',
+  updated: '2026-12-15',
   sections: [
     {
       h2: 'Las tres opciones para atender WhatsApp en tu negocio hoy',
@@ -107,9 +108,9 @@ module.exports = {
       body: `<p>Hacer la cuenta es simple. Si en tu comercio el pedido promedio es de $25.000 y por demoras en el chat se te caen apenas tres ventas por fin de semana, estás perdiendo $300.000 por mes. A eso sumale las horas de quien hoy copia datos a mano.</p>
 <p>Podés revisar los <a href="/precios/">planes y precios del agente de WhatsApp</a> según el tamaño de tu operación:</p>
 <ul class="list">
-  <li><strong>Plan Inicial (USD 69/mes):</strong> para un local que necesita contestar consultas con sus precios reales y tomar pedidos.</li>
-  <li><strong>Plan Negocio (USD 149/mes):</strong> suma turnos, cobros con link de Mercado Pago y seguimiento.</li>
-  <li><strong>Plan Pro (USD 399/mes):</strong> para varias sucursales o integración con tu sistema (la integración se cotiza aparte).</li>
+  <li><strong>Plan Inicial (USD 99/mes):</strong> para un local que necesita contestar consultas con sus precios y catálogo, escuchar audios, leer fotos y pasar los datos a una persona.</li>
+  <li><strong>Plan Negocio (USD 179/mes — promo USD 119 los primeros 3 meses para los primeros 10 clientes):</strong> suma turnos con recordatorio y Google Calendar, pedidos y cobros con link de Mercado Pago, seguimiento y reseñas de Google.</li>
+  <li><strong>Plan Pro (USD 399/mes):</strong> para varias sucursales, CRM e integraciones (la integración con tu sistema se cotiza aparte).</li>
 </ul>
 <p>Con pago anual tenés 2 meses gratis, y todos los planes incluyen <strong>7 días de prueba gratis</strong> con soporte por WhatsApp. Si además necesitás un flujo especial para mayoristas o conectar tu software de gestión, mirá nuestro servicio de <a href="/servicios/automatizacion-whatsapp/">automatización de WhatsApp a medida</a>.</p>`
     }

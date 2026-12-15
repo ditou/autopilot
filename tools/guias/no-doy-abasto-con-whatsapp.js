@@ -7,6 +7,7 @@ module.exports = {
   h1: 'Me escriben clientes todo el día por WhatsApp y no doy abasto: qué hacer paso a paso',
   lead: 'Si no das abasto con los mensajes de WhatsApp, arrancá hoy mismo ordenando tu línea gratis con WhatsApp Business: cargá respuestas rápidas, catálogo, etiquetas y horarios claros. Cuando incluso con eso perdés ventas o pasás más de dos horas por día contestando siempre lo mismo, tenés que elegir entre sumar una persona, usar un link de autoservicio o conectar un agente con IA que atienda y cierre pedidos o turnos solo.',
   date: '2026-12-09',
+  updated: '2026-12-15',
   sections: [
     {
       h2: 'Qué hacer hoy mismo gratis con WhatsApp Business',
@@ -71,7 +72,7 @@ module.exports = {
     </tr>
     <tr>
       <td><strong>Agente con IA (Autopilot)</strong></td>
-      <td>USD 69 a USD 399</td>
+      <td>USD 99 a USD 399</td>
       <td>Contesta 24/7 con tus precios reales, toma pedidos o turnos y cobra. Deriva casos especiales a una persona.</td>
     </tr>
   </tbody>
@@ -83,9 +84,9 @@ module.exports = {
       body: `<p>Un agente automático se paga solo cuando el teléfono te frena ventas o te obliga a poner a alguien únicamente a copiar datos. Hacé una cuenta simple: si en tu local el ticket promedio es de $25.000 y por demoras perdés cuatro ventas por semana, son $400.000 al mes que dejás pasar.</p>
 <p>En Autopilot armamos tres planes pensados para el tamaño real de cada comercio. Podés consultar el detalle actualizado en la página de <a href="/precios/">planes y precios</a>:</p>
 <ul class="list">
-  <li><strong>Plan Inicial (USD 69/mes):</strong> pensado para un local que necesita contestar consultas con sus precios reales y tomar pedidos sin que se pierdan chats en hora pico.</li>
-  <li><strong>Plan Negocio (USD 149/mes):</strong> suma gestión de turnos, cobros automáticos con link de Mercado Pago y seguimiento de clientes.</li>
-  <li><strong>Plan Pro (USD 399/mes):</strong> para negocios con varias sucursales o que necesitan conectar el agente con su sistema de gestión (la integración con tu sistema se cotiza aparte).</li>
+  <li><strong>Plan Inicial (USD 99/mes):</strong> pensado para un local que necesita contestar consultas con sus precios y catálogo, escuchar audios, leer fotos y pasar los datos a una persona sin que se pierdan chats en hora pico.</li>
+  <li><strong>Plan Negocio (USD 179/mes — promo USD 119 los primeros 3 meses para los primeros 10 clientes):</strong> suma turnos con recordatorio y Google Calendar, pedidos y cobros automáticos con link de Mercado Pago, seguimiento al que no cerró y reseñas de Google.</li>
+  <li><strong>Plan Pro (USD 399/mes):</strong> para negocios con varias sucursales, CRM e integraciones (la integración con tu sistema se cotiza aparte).</li>
 </ul>
 <p>Si elegís pago anual tenés 2 meses gratis, y todos los planes incluyen <strong>7 días de prueba gratis</strong> con soporte por WhatsApp.</p>`
     },

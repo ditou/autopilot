@@ -7,7 +7,7 @@ module.exports = {
   h1: 'Cómo automatizar cobranzas por WhatsApp sin dañar la relación con tus clientes',
   lead: 'Para automatizar cobranzas por WhatsApp en una pyme o distribuidora con cuenta corriente necesitás tres cosas: una secuencia de recordatorios antes y después del vencimiento con tono respetuoso, conciliación diaria para no reclamar lo que ya entró y la API oficial de WhatsApp para evitar bloqueos de tu número. Cuando el cliente responde con una promesa de pago o un reclamo, el flujo frena los avisos y deriva el caso a una persona.',
   date: '2026-12-07',
-  updated: '2026-12-09',
+  updated: '2026-12-15',
   sections: [
     {
       h2: 'Por qué la cobranza en cuenta corriente se traba cuando se hace a mano',
@@ -124,7 +124,7 @@ module.exports = {
     {
       h2: 'Cómo empezar a automatizar cobranzas y cuándo NO conviene hacerlo',
       body: `<p>Si querés ver en la práctica cómo conversa un flujo bien armado, podés probar nuestra <a href="/demo-bot-cobranzas">demo de bot de cobranzas por WhatsApp</a> para revisar tonos, registro de promesas y derivación a una persona.</p>
-<p>En Autopilot tenés dos caminos según el tamaño de tu operación. El <a href="/agente-whatsapp/">agente de WhatsApp</a> con plan Negocio (USD 149/mes) cubre cobros con link de Mercado Pago y seguimiento, y el plan Pro (USD 399/mes) aplica para varias sucursales o integración con tu sistema (que se cotiza aparte), con 7 días de prueba gratis y soporte por WhatsApp. Si además necesitás conectar los recordatorios directo con tu ERP, tu planilla de cuentas corrientes o reglas propias de tu negocio, trabajamos con <a href="/servicios/automatizacion-whatsapp/">automatización de WhatsApp a medida</a>.</p>
+<p>En Autopilot tenés dos caminos según el tamaño de tu operación. El <a href="/agente-whatsapp/">agente de WhatsApp</a> con plan Negocio (USD 179/mes, con promo de lanzamiento a USD 119 los primeros 3 meses para los primeros 10 clientes) cubre pedidos, turnos, cobros con link de Mercado Pago y seguimiento, y el plan Pro (USD 399/mes) aplica para varias sucursales, CRM e integraciones (la integración con tu sistema se cotiza aparte), con 7 días de prueba gratis y soporte por WhatsApp. Si además necesitás conectar los recordatorios directo con tu ERP, tu planilla de cuentas corrientes o reglas propias de tu negocio, trabajamos con <a href="/servicios/automatizacion-whatsapp/">automatización de WhatsApp a medida</a>.</p>
 <p>Ahora bien, automatizar no siempre es el primer paso. Conviene esperar y seguir a mano en estos tres casos:</p>
 <ul class="list">
 <li><strong>Menos de veinte clientes en cuenta corriente:</strong> si tenés pocos clientes activos y los conocés a todos, una planilla simple y avisos manuales ordenados dos veces por semana alcanzan.</li>

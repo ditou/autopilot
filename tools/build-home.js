@@ -321,7 +321,7 @@ const ESC = [
       [1600, 'out', 'Necesito 10 para mi local, ¿hacen precio por cantidad?'], [700, 'tip'], [1300, 'in', 'Por cantidad te atiende Lucas, de mayoristas. Ya le paso tu pedido 👍'], [900, 'f1'], [1300, 'f2']] },
 ];
 
-const plan = (nom, usd, q, items, dest) => `<div class="plan${dest ? ' dest' : ''} reveal">${dest ? '<span class="eti">El más elegido</span>' : ''}<h3>${nom}</h3><p class="q">${q}</p><div class="p">USD ${usd} <small>/ mes</small></div><ul>${items.map(i => `<li>${check}<span>${i}</span></li>`).join('')}</ul><a class="btn ${dest ? 'btn-main' : 'btn-ghost'}" href="${WA('Hola, quiero el plan ' + nom + ' del agente de WhatsApp.')}" target="_blank" rel="noopener">Elegir ${nom}</a><p class="sp">Sin permanencia. Cancelás cuando quieras.</p></div>`;
+const plan = (nom, usd, q, items, dest, promo) => `<div class="plan${dest ? ' dest' : ''} reveal">${dest ? '<span class="eti">El más elegido</span>' : ''}<h3>${nom}</h3><p class="q">${q}</p><div class="p">USD ${usd} <small>/ mes</small></div>${promo ? `<p class="promo">${promo}</p>` : ''}<ul>${items.map(i => `<li>${check}<span>${i}</span></li>`).join('')}</ul><a class="btn ${dest ? 'btn-main' : 'btn-ghost'}" href="${WA('Hola, quiero el plan ' + nom + ' del agente de WhatsApp.')}" target="_blank" rel="noopener">Elegir ${nom}</a><p class="sp">Sin permanencia. Cancelás cuando quieras.</p></div>`;
 const faq = [
   ['¿Usa mi número de WhatsApp?', 'Sí. Trabaja en el número de tu negocio: tus clientes escriben donde ya escriben.'],
   ['¿Qué pasa si no entiende algo?', 'Le pasa la charla a una persona de tu equipo, con el pedido o la consulta ya armados. No inventa precios ni promete lo que no hay.'],
@@ -466,7 +466,7 @@ const CSS_HOME = [
   ['    .pasos, .acc, .rub, .planes, .vs { grid-template-columns: 1fr; }', [
     '    .pasos, .acc, .planes, .vs { grid-template-columns: 1fr; }',
     '    .rub, .integraciones { grid-template-columns: repeat(2, minmax(0, 1fr)); }'].join('\n')],
-  ['  @media (max-width: 520px) {', '  @media (max-width: 620px) { .rub, .integraciones { grid-template-columns: 1fr; } }\n  @media (max-width: 520px) {'],
+  ['  @media (max-width: 520px) {', '  .plan .promo { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: var(--lima2); color: var(--lima-ink); font-size: .82rem; font-weight: 600; line-height: 1.35; }\n  @media (max-width: 620px) { .rub, .integraciones { grid-template-columns: 1fr; } }\n  @media (max-width: 520px) {'],
 ].reduce((css, [de, a]) => reemplazar(css, de, a), CSS);
 const widgetJsHome = reemplazar(widgetJs, "pauseBtn = document.getElementById('wpause');", "pauseBtn = document.getElementById('wpause');\n    if (!demoEl) return;");
 
@@ -487,7 +487,7 @@ const html = `${headHome}${CSS_HOME}
         <div class="checks"><span>${check}Armada con los datos de tu negocio</span><span>${check}Sin costo</span><span>${check}Te la mandamos por WhatsApp</span></div>
         <div class="try"><small>OTRAS FORMAS DE EMPEZAR</small>
           <a href="https://app.autopilot.com.ar/laboratorios-probar.html?utm_source=web&utm_content=home"><span class="ic" style="background:var(--lima2);color:var(--lima-ink)">${flecha}</span><div><b>¿Tenés un laboratorio?</b><span>Poné tu web y en 2 minutos probás el asistente con tus sedes y horarios.</span></div><span class="go">${flecha}</span></a>
-          <a href="${ctaMain}"><span class="ic">${flecha}</span><div><b>Preferís probarlo solo</b><span>Creá tu cuenta, 7 días gratis, desde USD 69 por mes.</span></div><span class="go">${flecha}</span></a>
+          <a href="${ctaMain}"><span class="ic">${flecha}</span><div><b>Preferís probarlo solo</b><span>Creá tu cuenta, 7 días gratis, desde USD 99 por mes.</span></div><span class="go">${flecha}</span></a>
         </div>
       </div>
       ${STAGE('Recreación con precios de ejemplo.')}
@@ -620,13 +620,13 @@ ${INTEGRACIONES.map(integracionHtml).join('\n')}
     </div></section>
 
     <section id="precios" class="gris"><div class="wrap">
-      <div class="head reveal"><span class="pill">Precios</span><h2>Precios claros, en dólares.</h2><p>Sin permanencia. Pagando el año, 2 meses gratis. La integración con tu sistema se cotiza aparte.</p></div>
+      <div class="head reveal"><span class="pill">Precios</span><h2>Precios claros, en dólares.</h2><p>7 días de prueba gratis, sin permanencia. Pagando el año, pagás 10 meses y usás 12. La integración con tu sistema se cotiza aparte.</p></div>
       <div class="planes">
-        ${plan('Inicial', 69, 'Un local que contesta consultas y toma pedidos', ['1 número de WhatsApp', 'Pedidos con tu carta', '3.000 respuestas por mes', 'Panel de charlas'])}
-        ${plan('Negocio', 149, 'Tu local con turnos, cobros y seguimiento', ['Hasta 3 números', 'Cobros con Mercado Pago', 'Turnos y seguimiento', '12.000 respuestas por mes'], true)}
-        ${plan('Pro', 399, 'Varias sucursales o integración con tu sistema', ['Hasta 10 números', 'Integraciones', 'Estadísticas y webhooks', '35.000 respuestas por mes'])}
+        ${plan('Inicial', 99, 'Contesta consultas, escucha audios, lee fotos y pasa a una persona', ['Consultas, precios y catálogo', 'Escucha audios y lee fotos', '2.000 respuestas (~500 conversaciones)', '200 min de audio y 300 fotos', '1 número · 1 agente · 2 usuarios'])}
+        ${plan('Negocio', 179, 'Turnos, pedidos, cobros con Mercado Pago y seguimiento', ['Todo lo de Inicial', 'Turnos con recordatorio y Google Calendar', 'Pedidos, cobros con Mercado Pago y seguimiento', 'Reseñas de Google, resumen diario y resultados', '4.000 respuestas (~1.000 conversaciones) · 500 min audio · 1.000 fotos', '3 números · 3 agentes · 5 usuarios'], true, 'Promo lanzamiento: USD 119 los primeros 3 meses para los primeros 10 clientes.')}
+        ${plan('Pro', 399, 'Varias sucursales, CRM e integraciones', ['Todo lo de Negocio', 'CRM e integraciones', 'Varias sucursales', '12.000 respuestas (~3.000 conversaciones)', '1.500 min de audio y 3.000 fotos', '10 números · 10 agentes · 15 usuarios'])}
       </div>
-      <div class="centro"><a href="/precios/" style="font-weight:600;text-decoration:underline;text-underline-offset:3px">Ver el detalle de los planes</a></div>
+      <div class="centro"><p style="color:var(--ink2);margin-bottom:8px">¿Consultorio, centro médico o laboratorio? <strong>Salud y Laboratorios desde USD 150/mes</strong> con lectura de órdenes médicas y puesta en marcha incluida.</p><a href="/precios/" style="font-weight:600;text-decoration:underline;text-underline-offset:3px">Ver detalle de planes, Salud y Laboratorios, extras y recargas →</a></div>
     </div></section>
 
     <section><div class="wrap who">

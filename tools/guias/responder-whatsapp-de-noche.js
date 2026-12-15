@@ -7,6 +7,7 @@ module.exports = {
   h1: 'Cómo hacer para que tu negocio responda solo los mensajes de WhatsApp a la noche',
   lead: 'Para que tu negocio conteste WhatsApp a la noche, fines de semana o feriados tenés dos caminos: activar el mensaje de ausencia gratis de WhatsApp Business para avisar tus horarios, o conectar un agente con IA que responde con precios reales, toma pedidos o da turnos con seña mientras dormís. Elegís uno u otro según cuántos mensajes recibís fuera de horario y si querés solo avisar o cerrar ventas.',
   date: '2026-12-09',
+  updated: '2026-12-15',
   sections: [
     {
       h2: 'El mensaje de ausencia de WhatsApp Business: hasta dónde sirve',
@@ -84,7 +85,7 @@ module.exports = {
 <ul class="list">
   <li><strong>Mensaje de ausencia en WhatsApp Business:</strong> es gratis. Solo requiere cinco minutos de configuración en la app.</li>
   <li><strong>Costos de la API oficial de WhatsApp (Meta):</strong> cuando conectás un sistema automático por el canal oficial, Meta aplica tarifas por conversación según la categoría. Las conversaciones que inicia el cliente suelen estar bonificadas o tener costos bajos, aunque esos valores dependen del proveedor y del cuadro tarifario vigente de Meta, por lo que conviene verificarlos antes de activar la línea.</li>
-  <li><strong>Planes de Autopilot:</strong> podés revisar el detalle actualizado en la página de <a href="/precios/">precios del agente de WhatsApp</a>. Los valores son mensuales en dólares: <strong>Inicial a USD 69/mes</strong> (un local que contesta consultas con precios reales y toma pedidos), <strong>Negocio a USD 149/mes</strong> (suma turnos, cobros con link de Mercado Pago y seguimiento) y <strong>Pro a USD 399/mes</strong> (varias sucursales o integración con tu sistema, cuya integración se cotiza aparte).</li>
+  <li><strong>Planes de Autopilot:</strong> podés revisar el detalle actualizado en la página de <a href="/precios/">precios del agente de WhatsApp</a>. Los valores son mensuales en dólares: <strong>Inicial a USD 99/mes</strong> (contesta consultas, precios y catálogo, escucha audios y lee fotos y pasa los datos a una persona), <strong>Negocio a USD 179/mes</strong> (promo de lanzamiento USD 119 los primeros 3 meses para los primeros 10 clientes; suma turnos con recordatorio y Google Calendar, pedidos y cobros con Mercado Pago, seguimiento y reseñas) y <strong>Pro a USD 399/mes</strong> (varias sucursales, CRM e integraciones; la integración con tu sistema se cotiza aparte).</li>
 </ul>
 <p>En todos los planes el pago anual incluye 2 meses gratis y tenés <strong>7 días de prueba gratis</strong> con soporte por WhatsApp para comprobar cuántos mensajes y ventas te llegan fuera de horario antes de decidir.</p>`
     },

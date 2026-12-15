@@ -10,7 +10,7 @@ r('<title>Automatización de procesos con IA para empresas | Autopilot</title>',
 r('<h1>Tus clientes escriben. <em>El sistema ya lo resolvió.</em></h1>', '<h1>Este mensaje vale $26.400. <em>Y nadie lo contestó.</em></h1>');
 r(/<p class="sub">Leemos los pedidos[^<]*<\/p>/.exec(s)[0], '<p class="sub">Ponemos un agente en el WhatsApp de tu negocio: contesta con tus precios, arma el pedido, lo cobra y lo deja cargado en tu sistema. A tu equipo le llega sólo lo que necesita una persona.</p>');
 r('<a class="btn btn-main" href="#contacto">Pedí tu diagnóstico gratis</a>', `<a class="btn btn-main" href="${WA}" target="_blank" rel="noopener">Probalo en tu negocio</a>`);
-r(/<a class="link-wa" href="https:\/\/wa\.me\/5491157676283\?text=Hola%2C%20quiero%20automatizar[^>]*>o escribinos por WhatsApp<\/a>/.exec(s)[0], '<a class="link-wa" href="/precios/">Desde USD 69 por mes · ver precios →</a>');
+r(/<a class="link-wa" href="https:\/\/wa\.me\/5491157676283\?text=Hola%2C%20quiero%20automatizar[^>]*>o escribinos por WhatsApp<\/a>/.exec(s)[0], '<a class="link-wa" href="/precios/">Desde USD 99 por mes · ver precios →</a>');
 r('Funcionando todos los días en <a href="/casos/laboratorio-biorossi/">Laboratorio Biorossi</a>: así atienden sus órdenes médicas.', 'Funcionando todos los días en <a href="/casos/laboratorio-biorossi/">Laboratorio Biorossi</a>: 6.500 conversaciones por mes.');
 
 // los dos productos, justo debajo del héroe
@@ -21,7 +21,7 @@ const nuevo = `    <section id="sistemas" style="padding-top:56px">
       <div class="wrap">
         <div class="sec-head reveal"><h2>Dos sistemas <em>listos para usar</em></h2><p>Arrancás en días, sin permanencia. Y si necesitás algo a medida, también lo hacemos.</p></div>
         <div class="pains" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
-          ${card('Agente de WhatsApp', 'Contesta, arma el pedido, lo cobra y te avisa.', 'Para comida, estética y comercios. Trabaja con tus precios y tu carta, adentro de tu negocio.', 'Desde USD 69 por mes', '/agente-whatsapp/', 'Ver el agente andando')}
+          ${card('Agente de WhatsApp', 'Contesta, arma el pedido, lo cobra y te avisa.', 'Para comida, estética y comercios. Trabaja con tus precios y tu carta, adentro de tu negocio.', 'Desde USD 99 por mes', '/agente-whatsapp/', 'Ver el agente andando')}
           ${card('Obras y rentabilidad', 'Una de tus obras te hace perder plata. ¿Sabés cuál?', 'Para talleres y contratistas: ganancia real de cada obra, lo que falta cobrar y el estado.', 'USD 69 por mes · 7 días gratis', '/obras/', 'Ver una obra por dentro')}
         </div>
       </div>
